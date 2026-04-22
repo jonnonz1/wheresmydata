@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: hcl
+name: HCL Technologies
+website: hcltech.com
+logo: logos/hcl.svg
+category: support
+headquarters:
+  country: IN
+  city: Noida
+data_regions: [IN, US, GB, PH]
+parent_company: hcl
+sub_processors_url: https://www.hcltech.com/gdpr
+certifications: [SOC2, ISO27001]
+founded: 1976
+public: true
+description_short: Indian IT services firm. Runs customer support operations for many global apps.
+description_long: |
+  HCL is an outsourced IT and customer-support provider. When you
+  contact the app's support team, HCL staff — most often in India —
+  may read your account details to help resolve your issue.
+risks:
+  sells_data: false
+  shares_with_advertisers: false

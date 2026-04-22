@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/company.schema.json
+#
+# Source: privacy policy + cookie policy + cookies-vendor-list
+# Curated subset of 10 representative ad-tech vendors (policy lists ~90 total).
+version: 1
+company:
+  domain: spotify.com
+  name: Spotify
+  aliases: []
+  category: media
+  headquarters_country: SE
+source:
+  url: https://www.spotify.com/legal/cookies-vendor-list/
+  fetched_at: 2026-04-17T13:00:00Z
+  content_sha256: "56846d7340a192cdc28ebd81b0d76908c53674115b6d719135095ef6673f54b0"
+  model: claude-opus-4-7
+  prompt_version: 1
+data_categories:
+  - id: user_data
+    label: Account info (name, email, profile)
+    sensitivity: normal
+  - id: usage_data
+    label: Listening history, interactions, searches
+    sensitivity: normal
+  - id: device_info
+    label: Device, IP, cookies, browser
+    sensitivity: normal
+  - id: address_data
+    label: Street address
+    sensitivity: normal
+  - id: payment_info
+    label: Payment card and purchase history
+    sensitivity: high
+  - id: voice_data
+    label: Voice recordings (if voice features used)
+    sensitivity: sensitive
+  - id: message_data
+    label: Messages sent to other users
+    sensitivity: normal
+  - id: age_check_data
+    label: Identity / facial verification
+    sensitivity: sensitive
+flows:
+  - to: google-cloud
+    data: [usage_data, device_info, address_data]
+    purpose: security_and_verification
+    legal_basis: legit_interest
+    evidence:
+      section: "Privacy Policy — How We Share Your Personal Data"
+      quote: "service providers that assist in protecting and securing our systems and services (e.g. Google's reCAPTCHA) and third party application to help you verify your address, such as Google Maps"
+  - to: google-ads
+    data: [usage_data, device_info]
+    purpose: advertising
+    legal_basis: consent
+    optional: true
+    evidence:
+      section: "Cookie Policy — Cookies Vendor List"
+      quote: "Google Advertising Products"
+  - to: amazon-ads
+    data: [usage_data, device_info]
+    purpose: advertising
+    legal_basis: consent
+    optional: true
+    evidence:
+      section: "Cookie Policy — Cookies Vendor List"
+      quote: "Amazon Advertising"
+  - to: microsoft-ads
+    data: [usage_data, device_info]
+    purpose: advertising
+    legal_basis: consent
+    optional: true
+    evidence:
+      section: "Cookie Policy — Cookies Vendor List"
+      quote: "Microsoft Advertising"
+  - to: criteo
+    data: [usage_data, device_info]
+    purpose: advertising_retargeting
+    legal_basis: consent
+    optional: true
+    evidence:
+      section: "Cookie Policy — Cookies Vendor List"
+      quote: "Criteo SA"
+  - to: adobe
+    data: [usage_data, device_info]
+    purpose: advertising
+    legal_basis: consent
+    optional: true
+    evidence:
+      section: "Cookie Policy — Cookies Vendor List"
+      quote: "Adobe Advertising Cloud, Adobe Audience Manager, Adobe Experience Platform"
+  - to: the-trade-desk
+    data: [usage_data, device_info]
+    purpose: advertising_dsp
+    legal_basis: consent
+    optional: true
+    evidence:
+      section: "Cookie Policy — Cookies Vendor List"
+      quote: "The UK Trade Desk Ltd"
+  - to: liveramp
+    data: [usage_data, device_info]
+    purpose: identity_resolution
+    legal_basis: consent
+    optional: true
+    evidence:
+      section: "Cookie Policy — Cookies Vendor List"
+      quote: "LiveRamp"
+  - to: nielsen
+    data: [usage_data, device_info]
+    purpose: audience_measurement
+    legal_basis: consent
+    optional: true
+    evidence:
+      section: "Cookie Policy — Cookies Vendor List"
+      quote: "Nielsen International SA, Nielsen Media Research Ltd."
+  - to: doubleverify
+    data: [device_info]
+    purpose: ad_verification
+    legal_basis: consent
+    optional: true
+    evidence:
+      section: "Cookie Policy — Cookies Vendor List"
+      quote: "DoubleVerify Inc."
+  - to: integral-ad-science
+    data: [device_info]
+    purpose: ad_verification
+    legal_basis: consent
+    optional: true
+    evidence:
+      section: "Cookie Policy — Cookies Vendor List"
+      quote: "Integral Ad Science"

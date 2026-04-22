@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: cloudflare
+name: Cloudflare
+website: cloudflare.com
+tracker_domains:
+  - cloudflareinsights.com
+logo: logos/cloudflare.svg
+category: cdn
+headquarters:
+  country: US
+  city: San Francisco
+data_regions: [US, DE, GB, SG, JP, AU, BR, IN]
+certifications: [SOC2, ISO27001, PCI-DSS, FedRAMP]
+founded: 2009
+public: true
+description_short: Network layer between you and most websites — filters attacks and speeds pages. Sees every request in transit.
+risks:
+  sells_data: false
+  shares_with_advertisers: false
+notes: Stub entry generated from Shopify sub-processor list. Run analyze-vendor against https://www.cloudflare.com/gdpr/ to enrich.

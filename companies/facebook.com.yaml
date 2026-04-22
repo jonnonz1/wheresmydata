@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/company.schema.json
+#
+# Facebook's privacy policy names almost no external sub-processors — Meta runs
+# its own infrastructure. The significant data flows are between Meta's own
+# products (Instagram, WhatsApp, Messenger, Threads), which the policy
+# explicitly calls out as "Other Meta Companies".
+version: 1
+company:
+  domain: facebook.com
+  name: Facebook
+  aliases: [meta.com]
+  category: social
+  headquarters_country: US
+source:
+  url: https://www.facebook.com/privacy/policy/
+  fetched_at: 2026-04-17T13:00:00Z
+  content_sha256: "97b639151afecd50752c1c0f86423275073ae1e6c7e31a9359cc289fbb8d482c"
+  model: claude-opus-4-7
+  prompt_version: 1
+data_categories:
+  - id: content
+    label: Posts, comments, photos, audio
+    sensitivity: high
+  - id: connections
+    label: Friends, followers, other connections
+    sensitivity: normal
+  - id: activity
+    label: Interactions — likes, views, watches
+    sensitivity: normal
+  - id: device_info
+    label: Device, browser, network information
+    sensitivity: normal
+  - id: location
+    label: Location data
+    sensitivity: high
+  - id: transactions
+    label: Purchases and transactions on Meta apps
+    sensitivity: high
+flows:
+  - to: instagram
+    data: [content, connections, activity, device_info]
+    purpose: meta_family_sharing
+    legal_basis: legit_interest
+    evidence:
+      section: "How does Meta share information with Other Meta Companies?"
+      quote: "We share information across the different Meta Products, including the information collected on Instagram, Messenger and other Meta Products."
+  - to: whatsapp
+    data: [connections, device_info, activity]
+    purpose: meta_family_sharing
+    legal_basis: legit_interest
+    evidence:
+      section: "How does Meta share information with Other Meta Companies?"
+      quote: "We share information across the different Meta Products, including the information collected on Instagram, Messenger and other Meta Products."
+  - to: messenger
+    data: [content, connections, activity, device_info]
+    purpose: meta_family_sharing
+    legal_basis: contract
+    evidence:
+      section: "How does Meta share information with Other Meta Companies?"
+      quote: "We share information across the different Meta Products, including the information collected on Instagram, Messenger and other Meta Products."
+  - to: threads
+    data: [content, connections, activity]
+    purpose: meta_family_sharing
+    legal_basis: legit_interest
+    evidence:
+      section: "How does Meta share information with Other Meta Companies?"
+      quote: "We share information across the different Meta Products, including the information collected on Instagram, Messenger and other Meta Products."

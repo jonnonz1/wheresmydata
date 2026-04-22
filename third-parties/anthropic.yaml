@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: anthropic
+name: Anthropic
+website: anthropic.com
+logo: logos/anthropic.svg
+category: ai
+headquarters:
+  country: US
+  city: San Francisco
+data_regions: [US]
+certifications: [SOC2, ISO27001, HIPAA]
+founded: 2021
+public: false
+description_short: AI provider behind Claude. Receives text sent by AI features — may include your data if a user asks the AI about you.
+risks:
+  sells_data: false
+  shares_with_advertisers: false
+notes: Stub entry generated from Shopify sub-processor list. Run analyze-vendor against https://www.anthropic.com/legal/commercial-terms to enrich.

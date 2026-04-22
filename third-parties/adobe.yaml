@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: adobe
+name: Adobe Advertising Cloud
+website: business.adobe.com
+tracker_domains:
+  - demdex.net
+  - everesttech.net
+  - omtrdc.net
+  - 2o7.net
+logo: logos/adobe.svg
+category: advertising
+headquarters:
+  country: US
+  city: San Jose
+data_regions: [US, IE, JP]
+certifications: [SOC2, ISO27001]
+founded: 1982
+public: true
+description_short: Adobe's ad-tech products (Advertising Cloud, Audience Manager, Experience Platform). Targets ads using cross-device profiles.
+risks:
+  sells_data: false
+  shares_with_advertisers: true
+notes: Stub entry from Spotify cookies vendor list. Covers several Adobe adtech products.

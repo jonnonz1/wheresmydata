@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: aws
+name: Amazon Web Services
+website: aws.amazon.com
+logo: logos/aws.svg
+category: hosting
+headquarters:
+  country: US
+  city: Seattle
+data_regions: [US, IE, DE, GB, FR, CA, BR, JP, SG, AU, IN]
+parent_company: amazon
+sub_processors_url: https://aws.amazon.com/compliance/sub-processors/
+certifications: [SOC2, SOC3, ISO27001, HIPAA, GDPR, FedRAMP]
+founded: 2006
+public: true
+description_short: The cloud infrastructure most apps run on.
+description_long: |
+  AWS provides the servers, storage, and networking that most apps
+  rely on. They hold operational copies of the data the app collects,
+  but don't inspect or use it.
+risks:
+  sells_data: false
+  shares_with_advertisers: false

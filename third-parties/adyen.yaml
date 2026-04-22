@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: adyen
+name: Adyen
+website: adyen.com
+logo: logos/adyen.svg
+category: payment
+headquarters:
+  country: NL
+  city: Amsterdam
+data_regions: [NL, US, SG, AU, BR, IN]
+certifications: [PCI-DSS, SOC2, ISO27001]
+founded: 2006
+public: true
+description_short: Processes your card payment when you pay on a Shopify store that uses Shopify Payments.
+risks:
+  sells_data: false
+  shares_with_advertisers: false
+notes: Stub entry generated from Shopify sub-processor list. Run analyze-vendor against https://www.adyen.com/legal/data-protection to enrich.

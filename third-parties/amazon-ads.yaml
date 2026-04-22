@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: amazon-ads
+name: Amazon Advertising
+website: advertising.amazon.com
+tracker_domains:
+  - amazon-adsystem.com
+  - assoc-amazon.com
+logo: logos/amazon-ads.svg
+category: advertising
+headquarters:
+  country: US
+  city: Seattle
+data_regions: [US, IE, SG]
+parent_company: amazon
+certifications: [SOC2]
+founded: 2012
+public: true
+description_short: Amazon's ad arm. Uses shopping history from Amazon plus what you do elsewhere to target adverts.
+risks:
+  sells_data: false
+  shares_with_advertisers: true
+notes: Stub entry from Spotify cookies vendor list.

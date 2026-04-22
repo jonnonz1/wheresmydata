@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: integral-ad-science
+name: Integral Ad Science
+website: integralads.com
+tracker_domains:
+  - adsafeprotected.com
+  - iasds01.com
+logo: logos/integral-ad-science.svg
+category: analytics
+headquarters:
+  country: US
+  city: New York
+data_regions: [US, GB, IE]
+certifications: [SOC2]
+founded: 2009
+public: true
+description_short: Ad-verification and brand-safety vendor. Measures whether ads were seen and whether the page context was brand-safe.
+risks:
+  sells_data: false
+  shares_with_advertisers: true
+notes: Stub entry from Spotify cookies vendor list.

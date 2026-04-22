@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/company.schema.json
+version: 1
+company:
+  domain: shopify.com
+  name: Shopify
+  aliases: [shop.app]
+  category: commerce
+  headquarters_country: CA
+source:
+  url: https://help.shopify.com/en/manual/your-account/privacy/subprocessors
+  fetched_at: 2026-04-17T12:00:00Z
+  content_sha256: "423f3b618e883f01eda9b7fc4c1df51e3211ee8c79ba6d1256438665a78b4fb5"
+  model: claude-opus-4-7
+  prompt_version: 1
+data_categories:
+  - id: profile_contact
+    label: Name, email, shipping address, profile picture
+    sensitivity: normal
+  - id: device_info
+    label: Device and network information (IP, cookies, browser)
+    sensitivity: normal
+  - id: payment_info
+    label: Payment card details
+    sensitivity: high
+  - id: shopping_activity
+    label: Stores visited, products viewed, order history
+    sensitivity: normal
+  - id: support_messages
+    label: Customer support messages and surveys
+    sensitivity: normal
+  - id: privacy_preferences
+    label: Browser and device privacy settings
+    sensitivity: normal
+  - id: social_profile
+    label: Linked third-party social profiles
+    sensitivity: normal
+  - id: email_content
+    label: Inbox content from connected email accounts
+    sensitivity: high
+flows:
+  - to: aws
+    data: [profile_contact, device_info, payment_info, shopping_activity, support_messages, privacy_preferences, social_profile, email_content]
+    purpose: cloud_hosting
+    legal_basis: contract
+    evidence:
+      section: "Subprocessors — Third-party subprocessors"
+      quote: "Amazon Web Services, Inc. — Cloud hosting — USA — All platform data"
+  - to: cloudflare
+    data: [profile_contact, device_info, payment_info, shopping_activity, support_messages, privacy_preferences, social_profile, email_content]
+    purpose: ddos_protection
+    legal_basis: contract
+    evidence:
+      section: "Subprocessors — Third-party subprocessors"
+      quote: "Cloudflare, Inc. — Load balancing and DDoS protection — USA — All platform data"
+  - to: google-cloud
+    data: [profile_contact, device_info, payment_info, shopping_activity, support_messages, privacy_preferences, social_profile, email_content]
+    purpose: cloud_hosting
+    legal_basis: contract
+    evidence:
+      section: "Subprocessors — Third-party subprocessors"
+      quote: "Google Cloud Canada Corporation — Cloud hosting and data processing — Canada — All platform data"
+  - to: nebius
+    data: [profile_contact, device_info, payment_info, shopping_activity, support_messages, privacy_preferences, social_profile, email_content]
+    purpose: compute
+    legal_basis: contract
+    evidence:
+      section: "Subprocessors — Third-party subprocessors"
+      quote: "Nebius B.V. — Optimizing computational workloads and hosting technical environments — Netherlands — All platform data"
+  - to: adyen
+    data: [profile_contact, payment_info]
+    purpose: payment_processing
+    legal_basis: contract
+    optional: true
+    evidence:
+      section: "Subprocessors — Third-party subprocessors"
+      quote: "Adyen N.V. — Supporting payment functionality — Netherlands — Personal data as necessary to provide Shopify Payments functionality"
+  - to: twilio
+    data: [profile_contact]
+    purpose: messaging
+    legal_basis: contract
+    evidence:
+      section: "Subprocessors — Third-party subprocessors"
+      quote: "Twilio Inc. — Email and SMS transmission — USA — Personal data as necessary to provide messaging functionality"
+  - to: mailgun
+    data: [profile_contact]
+    purpose: messaging
+    legal_basis: contract
+    evidence:
+      section: "Subprocessors — Third-party subprocessors"
+      quote: "Mailgun Technologies, Inc. — Email and SMS transmission — USA — Personal data as necessary to provide messaging functionality"
+  - to: openai
+    data: [profile_contact, shopping_activity, support_messages]
+    purpose: ai_assistant
+    legal_basis: contract
+    optional: true
+    evidence:
+      section: "Subprocessors — Third-party subprocessors"
+      quote: "OpenAI, L.L.C. — Conversational artificial intelligence services — USA — Personal data if input to or included in a response by Shopify Sidekick"
+  - to: anthropic
+    data: [profile_contact, shopping_activity, support_messages]
+    purpose: ai_assistant
+    legal_basis: contract
+    optional: true
+    evidence:
+      section: "Subprocessors — Third-party subprocessors"
+      quote: "Anthropic PBC — Conversational artificial intelligence services — USA — Personal data if input to or included in a response by Shopify Sidekick"
+  - to: microsoft
+    data: [profile_contact, shopping_activity, support_messages]
+    purpose: ai_assistant
+    legal_basis: contract
+    optional: true
+    evidence:
+      section: "Subprocessors — Third-party subprocessors"
+      quote: "Microsoft Corporation — Conversational artificial intelligence services — USA — Personal data if input to or included in a response by Shopify Sidekick"
+  - to: groq
+    data: [profile_contact, device_info, payment_info, shopping_activity, support_messages, privacy_preferences, social_profile, email_content]
+    purpose: ai_services
+    legal_basis: contract
+    evidence:
+      section: "Subprocessors — Third-party subprocessors"
+      quote: "Groq, Inc. — Artificial intelligence services — USA — All platform data"

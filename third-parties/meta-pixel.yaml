@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: meta-pixel
+name: Meta Pixel
+website: developers.facebook.com
+tracker_domains:
+  - connect.facebook.net
+  - facebook.net
+  - fbcdn.net
+logo: logos/meta-pixel.svg
+category: advertising
+headquarters:
+  country: US
+  city: Menlo Park
+data_regions: [US, IE, SG]
+parent_company: meta
+sub_processors_url: https://www.facebook.com/legal/terms/businesstools
+certifications: [SOC2]
+founded: 2015
+public: true
+description_short: Tracks your activity so advertisers on Facebook and Instagram can target you.
+description_long: |
+  The Meta Pixel is a tracker that reports what you do on the site
+  back to Meta, so Facebook and Instagram advertisers can target or
+  retarget you. It links your activity to your Meta identity if you
+  have one.
+risks:
+  sells_data: false
+  shares_with_advertisers: true
+  retention_default: P2Y

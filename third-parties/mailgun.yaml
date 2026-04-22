@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: mailgun
+name: Mailgun
+website: mailgun.com
+logo: logos/mailgun.svg
+category: email
+headquarters:
+  country: US
+  city: San Antonio
+data_regions: [US, DE]
+parent_company: sinch
+certifications: [SOC2, ISO27001, HIPAA, GDPR]
+founded: 2010
+public: false
+description_short: Sends transactional email on behalf of apps. Your email address passes through Mailgun when a store emails you.
+risks:
+  sells_data: false
+  shares_with_advertisers: false
+notes: Stub entry generated from Shopify sub-processor list. Now part of Sinch. Run analyze-vendor against https://www.mailgun.com/legal/privacy-policy/ to enrich.

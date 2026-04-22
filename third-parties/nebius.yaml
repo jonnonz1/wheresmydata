@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: nebius
+name: Nebius
+website: nebius.com
+logo: logos/nebius.svg
+category: hosting
+headquarters:
+  country: NL
+  city: Amsterdam
+data_regions: [NL, FI, US, IL]
+founded: 2023
+public: true
+description_short: AI-focused cloud provider. Runs large machine-learning workloads on specialised hardware.
+risks:
+  sells_data: false
+  shares_with_advertisers: false
+notes: Stub entry generated from Shopify sub-processor list. Nebius spun out of Yandex N.V. in 2024. Run analyze-vendor against https://nebius.com/privacy to enrich.

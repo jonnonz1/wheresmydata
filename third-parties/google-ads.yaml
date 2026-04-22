@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: google-ads
+name: Google Advertising Products
+website: ads.google.com
+tracker_domains:
+  - googleadservices.com
+  - googlesyndication.com
+  - doubleclick.net
+logo: logos/google-ads.svg
+category: advertising
+headquarters:
+  country: US
+  city: Mountain View
+data_regions: [US, IE, BE, SG]
+parent_company: google
+certifications: [SOC2, ISO27001]
+founded: 2000
+public: true
+description_short: The world's largest ad platform. Targets ads based on what you browse, buy, and search.
+risks:
+  sells_data: false
+  shares_with_advertisers: true
+  retention_default: P2Y
+notes: Stub entry from Spotify cookies vendor list. Run analyze-vendor to enrich.

@@ -1,0 +1,395 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/seed-top-300.schema.json
+#
+# Top-300 consumer/SaaS companies for the public wheresmydata registry.
+# Curation notes:
+#   - priority 1 = launch-critical (~40 entries); loader runs these first
+#   - priority 2 = important (~120 entries); 2nd batch
+#   - priority 3 = long tail (~140 entries)
+#   - US/EU-bias by design; see plan ~/.claude/plans/can-you-please-design-iridescent-wand.md §"Scope confirmation"
+#   - policy_urls: only pre-filled on priority-1 entries where I'm confident;
+#     loader falls back to `/v1/map` discovery when omitted
+#   - parent_company: pre-hint for enrichment pass; Claude will confirm / override
+#
+version: 1
+companies:
+
+  # ─────────────────────────── Social & messaging ───────────────────────────
+  - { domain: tiktok.com,        name: TikTok,       category: social,      priority: 1, parent_company: bytedance,
+      policy_urls: [https://www.tiktok.com/legal/page/us/privacy-policy/en,
+                    https://www.tiktok.com/legal/page/row/privacy-policy/en] }
+  - { domain: instagram.com,     name: Instagram,    category: social,      priority: 1, parent_company: meta,
+      policy_urls: [https://privacycenter.instagram.com/policy] }
+  - { domain: x.com,             name: X,            category: social,      priority: 1, parent_company: null,
+      policy_urls: [https://x.com/en/privacy] }
+  - { domain: facebook.com,      name: Facebook,     category: social,      priority: 1, parent_company: meta,
+      policy_urls: [https://www.facebook.com/privacy/policy/] }
+  - { domain: snapchat.com,      name: Snap,         category: social,      priority: 1, parent_company: null,
+      policy_urls: [https://values.snap.com/privacy/privacy-policy] }
+  - { domain: reddit.com,        name: Reddit,       category: social,      priority: 1, parent_company: null,
+      policy_urls: [https://www.reddit.com/policies/privacy-policy] }
+  - { domain: linkedin.com,      name: LinkedIn,     category: social,      priority: 1, parent_company: microsoft,
+      policy_urls: [https://www.linkedin.com/legal/privacy-policy] }
+  - { domain: whatsapp.com,      name: WhatsApp,     category: messaging,   priority: 1, parent_company: meta,
+      policy_urls: [https://www.whatsapp.com/legal/privacy-policy] }
+  - { domain: discord.com,       name: Discord,      category: social,      priority: 2, parent_company: null }
+  - { domain: telegram.org,      name: Telegram,     category: messaging,   priority: 2, parent_company: null }
+  - { domain: signal.org,        name: Signal,       category: messaging,   priority: 2, parent_company: null }
+  - { domain: threads.net,       name: Threads,      category: social,      priority: 2, parent_company: meta }
+  - { domain: bsky.app,          name: Bluesky,      category: social,      priority: 3, parent_company: null }
+  - { domain: pinterest.com,     name: Pinterest,    category: social,      priority: 2, parent_company: null }
+  - { domain: tumblr.com,        name: Tumblr,       category: social,      priority: 3, parent_company: null }
+  - { domain: nextdoor.com,      name: Nextdoor,     category: social,      priority: 3, parent_company: null }
+
+  # ─────────────────────────── Streaming & media ────────────────────────────
+  - { domain: netflix.com,       name: Netflix,      category: streaming,   priority: 1, parent_company: null,
+      policy_urls: [https://help.netflix.com/legal/privacy] }
+  - { domain: youtube.com,       name: YouTube,      category: streaming,   priority: 1, parent_company: alphabet,
+      policy_urls: [https://policies.google.com/privacy] }
+  - { domain: spotify.com,       name: Spotify,      category: streaming,   priority: 1, parent_company: null,
+      policy_urls: [https://www.spotify.com/us/legal/privacy-policy/,
+                    https://www.spotify.com/us/legal/third-party-services/] }
+  - { domain: disneyplus.com,    name: Disney+,      category: streaming,   priority: 1, parent_company: disney,
+      policy_urls: [https://privacy.thewaltdisneycompany.com/en/] }
+  - { domain: twitch.tv,         name: Twitch,       category: streaming,   priority: 1, parent_company: amazon,
+      policy_urls: [https://www.twitch.tv/p/legal/privacy-notice/] }
+  - { domain: hulu.com,          name: Hulu,         category: streaming,   priority: 2, parent_company: disney }
+  - { domain: max.com,           name: Max,          category: streaming,   priority: 2, parent_company: warner-bros-discovery }
+  - { domain: paramountplus.com, name: Paramount+,   category: streaming,   priority: 2, parent_company: paramount }
+  - { domain: peacocktv.com,     name: Peacock,      category: streaming,   priority: 2, parent_company: comcast }
+  - { domain: primevideo.com,    name: Prime Video,  category: streaming,   priority: 2, parent_company: amazon }
+  - { domain: soundcloud.com,    name: SoundCloud,   category: streaming,   priority: 2, parent_company: null }
+  - { domain: audible.com,       name: Audible,      category: streaming,   priority: 2, parent_company: amazon }
+  - { domain: tidal.com,         name: Tidal,        category: streaming,   priority: 3, parent_company: null }
+  - { domain: deezer.com,        name: Deezer,       category: streaming,   priority: 3, parent_company: null }
+  - { domain: pandora.com,       name: Pandora,      category: streaming,   priority: 3, parent_company: null }
+  - { domain: crunchyroll.com,   name: Crunchyroll,  category: streaming,   priority: 3, parent_company: sony }
+  - { domain: dazn.com,          name: DAZN,         category: streaming,   priority: 3, parent_company: null }
+  - { domain: plex.tv,           name: Plex,         category: streaming,   priority: 3, parent_company: null }
+  - { domain: roku.com,          name: Roku,         category: streaming,   priority: 3, parent_company: null }
+  - { domain: vimeo.com,         name: Vimeo,        category: streaming,   priority: 3, parent_company: null }
+  - { domain: mubi.com,          name: MUBI,         category: streaming,   priority: 3, parent_company: null }
+  - { domain: fubo.tv,           name: Fubo,         category: streaming,   priority: 3, parent_company: null }
+  - { domain: dailymotion.com,   name: Dailymotion,  category: streaming,   priority: 3, parent_company: null }
+  - { domain: iheart.com,        name: iHeartRadio,  category: streaming,   priority: 3, parent_company: null }
+  - { domain: imgur.com,         name: Imgur,        category: media,       priority: 3, parent_company: null }
+  - { domain: flickr.com,        name: Flickr,       category: media,       priority: 3, parent_company: null }
+  - { domain: bandcamp.com,      name: Bandcamp,     category: media,       priority: 3, parent_company: null }
+  - { domain: giphy.com,         name: Giphy,        category: media,       priority: 3, parent_company: meta }
+  - { domain: behance.net,       name: Behance,      category: media,       priority: 3, parent_company: adobe }
+  - { domain: dribbble.com,      name: Dribbble,     category: media,       priority: 3, parent_company: null }
+
+  # ─────────────────────────── AI / ML products ─────────────────────────────
+  - { domain: openai.com,        name: OpenAI,       category: ai,          priority: 1, parent_company: null,
+      policy_urls: [https://openai.com/policies/privacy-policy/,
+                    https://openai.com/policies/sub-processor-list/] }
+  - { domain: anthropic.com,     name: Anthropic,    category: ai,          priority: 1, parent_company: null,
+      policy_urls: [https://www.anthropic.com/legal/privacy,
+                    https://trust.anthropic.com/] }
+  - { domain: perplexity.ai,     name: Perplexity,   category: ai,          priority: 1, parent_company: null,
+      policy_urls: [https://www.perplexity.ai/hub/legal/privacy-policy] }
+  - { domain: chatgpt.com,       name: ChatGPT,      category: ai,          priority: 1, parent_company: openai,
+      policy_urls: [https://openai.com/policies/privacy-policy/] }
+  - { domain: midjourney.com,    name: Midjourney,   category: ai,          priority: 2, parent_company: null }
+  - { domain: character.ai,      name: Character.AI, category: ai,          priority: 2, parent_company: null }
+  - { domain: elevenlabs.io,     name: ElevenLabs,   category: ai,          priority: 2, parent_company: null }
+  - { domain: runwayml.com,      name: Runway,       category: ai,          priority: 2, parent_company: null }
+  - { domain: suno.com,          name: Suno,         category: ai,          priority: 2, parent_company: null }
+  - { domain: replicate.com,     name: Replicate,    category: ai,          priority: 2, parent_company: null }
+  - { domain: huggingface.co,    name: Hugging Face, category: ai,          priority: 2, parent_company: null }
+  - { domain: mistral.ai,        name: Mistral,      category: ai,          priority: 2, parent_company: null }
+  - { domain: grok.com,          name: Grok,         category: ai,          priority: 2, parent_company: null }
+  - { domain: pika.art,          name: Pika,         category: ai,          priority: 3, parent_company: null }
+  - { domain: lumalabs.ai,       name: Luma AI,      category: ai,          priority: 3, parent_company: null }
+  - { domain: stability.ai,      name: Stability AI, category: ai,          priority: 3, parent_company: null }
+  - { domain: cohere.com,        name: Cohere,       category: ai,          priority: 3, parent_company: null }
+  - { domain: you.com,           name: You.com,      category: ai,          priority: 3, parent_company: null }
+  - { domain: inflection.ai,     name: Inflection,   category: ai,          priority: 3, parent_company: null }
+  - { domain: poe.com,           name: Poe,          category: ai,          priority: 3, parent_company: null }
+
+  # ─────────────────────────── Retail & marketplaces ─────────────────────────
+  - { domain: amazon.com,        name: Amazon,       category: retail,      priority: 1, parent_company: null,
+      policy_urls: [https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ] }
+  - { domain: ebay.com,          name: eBay,         category: retail,      priority: 1, parent_company: null,
+      policy_urls: [https://www.ebay.com/help/policies/member-behaviour-policies/user-privacy-notice-privacy-policy?id=4260] }
+  - { domain: temu.com,          name: Temu,         category: retail,      priority: 1, parent_company: null,
+      policy_urls: [https://www.temu.com/privacy-and-cookie-policy.html] }
+  - { domain: shein.com,         name: Shein,        category: retail,      priority: 1, parent_company: null,
+      policy_urls: [https://us.shein.com/Privacy-Security-Policy-a-282.html] }
+  - { domain: shopify.com,       name: Shopify,      category: retail,      priority: 1, parent_company: null,
+      policy_urls: [https://www.shopify.com/legal/privacy,
+                    https://help.shopify.com/en/manual/your-account/privacy/subprocessors] }
+  - { domain: walmart.com,       name: Walmart,      category: retail,      priority: 2, parent_company: null }
+  - { domain: etsy.com,          name: Etsy,         category: retail,      priority: 2, parent_company: null }
+  - { domain: target.com,        name: Target,       category: retail,      priority: 2, parent_company: null }
+  - { domain: aliexpress.com,    name: AliExpress,   category: retail,      priority: 2, parent_company: alibaba }
+  - { domain: bestbuy.com,       name: Best Buy,     category: retail,      priority: 2, parent_company: null }
+  - { domain: wayfair.com,       name: Wayfair,      category: retail,      priority: 2, parent_company: null }
+  - { domain: ikea.com,          name: IKEA,         category: retail,      priority: 2, parent_company: null }
+  - { domain: asos.com,          name: ASOS,         category: retail,      priority: 2, parent_company: null }
+  - { domain: zalando.com,       name: Zalando,      category: retail,      priority: 2, parent_company: null }
+  - { domain: hm.com,             name: H&M,           category: retail,      priority: 3, parent_company: null }
+  - { domain: uniqlo.com,        name: Uniqlo,       category: retail,      priority: 3, parent_company: null }
+  - { domain: costco.com,        name: Costco,       category: retail,      priority: 3, parent_company: null }
+  - { domain: chewy.com,         name: Chewy,        category: retail,      priority: 3, parent_company: null }
+  - { domain: sephora.com,       name: Sephora,      category: retail,      priority: 3, parent_company: null }
+  - { domain: ulta.com,          name: Ulta Beauty,  category: retail,      priority: 3, parent_company: null }
+  - { domain: nike.com,          name: Nike,         category: retail,      priority: 3, parent_company: null }
+  - { domain: adidas.com,        name: Adidas,       category: retail,      priority: 3, parent_company: null }
+  - { domain: lululemon.com,     name: Lululemon,    category: retail,      priority: 3, parent_company: null }
+  - { domain: jd.com,            name: JD.com,       category: retail,      priority: 3, parent_company: null }
+  - { domain: flipkart.com,      name: Flipkart,     category: retail,      priority: 3, parent_company: null }
+  - { domain: mercari.com,       name: Mercari,      category: retail,      priority: 3, parent_company: null }
+  - { domain: depop.com,         name: Depop,        category: retail,      priority: 3, parent_company: etsy }
+  - { domain: vinted.com,        name: Vinted,       category: retail,      priority: 3, parent_company: null }
+  - { domain: poshmark.com,      name: Poshmark,     category: retail,      priority: 3, parent_company: null }
+  - { domain: rakuten.com,       name: Rakuten,      category: retail,      priority: 3, parent_company: null }
+  - { domain: alibaba.com,       name: Alibaba,      category: retail,      priority: 3, parent_company: alibaba }
+
+  # ─────────────────────────── Travel, rideshare & food ──────────────────────
+  - { domain: uber.com,          name: Uber,         category: travel,      priority: 1, parent_company: null,
+      policy_urls: [https://www.uber.com/legal/en/document/?name=privacy-notice&country=united-states&lang=en] }
+  - { domain: doordash.com,      name: DoorDash,     category: food,        priority: 1, parent_company: null,
+      policy_urls: [https://help.doordash.com/consumers/s/privacy-policy-us] }
+  - { domain: airbnb.com,        name: Airbnb,       category: travel,      priority: 1, parent_company: null,
+      policy_urls: [https://www.airbnb.com/help/article/2855] }
+  - { domain: booking.com,       name: Booking.com,  category: travel,      priority: 2, parent_company: booking-holdings }
+  - { domain: lyft.com,          name: Lyft,         category: travel,      priority: 2, parent_company: null }
+  - { domain: ubereats.com,      name: Uber Eats,    category: food,        priority: 2, parent_company: uber }
+  - { domain: expedia.com,       name: Expedia,      category: travel,      priority: 2, parent_company: null }
+  - { domain: instacart.com,     name: Instacart,    category: food,        priority: 2, parent_company: null }
+  - { domain: grubhub.com,       name: Grubhub,      category: food,        priority: 2, parent_company: null }
+  - { domain: tripadvisor.com,   name: Tripadvisor,  category: travel,      priority: 2, parent_company: null }
+  - { domain: kayak.com,         name: Kayak,        category: travel,      priority: 3, parent_company: booking-holdings }
+  - { domain: hopper.com,        name: Hopper,       category: travel,      priority: 3, parent_company: null }
+  - { domain: skyscanner.net,    name: Skyscanner,   category: travel,      priority: 3, parent_company: null }
+  - { domain: agoda.com,         name: Agoda,        category: travel,      priority: 3, parent_company: booking-holdings }
+  - { domain: deliveroo.com,     name: Deliveroo,    category: food,        priority: 3, parent_company: null }
+  - { domain: just-eat.com,      name: Just Eat,     category: food,        priority: 3, parent_company: null }
+  - { domain: turo.com,          name: Turo,         category: travel,      priority: 3, parent_company: null }
+  - { domain: getaround.com,     name: Getaround,    category: travel,      priority: 3, parent_company: null }
+  - { domain: li.me,             name: Lime,         category: travel,      priority: 3, parent_company: null }
+  - { domain: bird.co,           name: Bird,         category: travel,      priority: 3, parent_company: null }
+
+  # ─────────────────────────── Finance & fintech ────────────────────────────
+  - { domain: paypal.com,        name: PayPal,       category: finance,     priority: 1, parent_company: null,
+      policy_urls: [https://www.paypal.com/us/legalhub/privacy-full] }
+  - { domain: stripe.com,        name: Stripe,       category: finance,     priority: 1, parent_company: null,
+      policy_urls: [https://stripe.com/privacy, https://stripe.com/privacy-center/legal] }
+  - { domain: cash.app,          name: Cash App,     category: finance,     priority: 1, parent_company: block,
+      policy_urls: [https://cash.app/legal/us/en-us/privacy] }
+  - { domain: venmo.com,         name: Venmo,        category: finance,     priority: 1, parent_company: paypal,
+      policy_urls: [https://venmo.com/legal/us-privacy-policy/] }
+  - { domain: revolut.com,       name: Revolut,      category: finance,     priority: 2, parent_company: null }
+  - { domain: wise.com,          name: Wise,         category: finance,     priority: 2, parent_company: null }
+  - { domain: robinhood.com,     name: Robinhood,    category: finance,     priority: 2, parent_company: null }
+  - { domain: chime.com,         name: Chime,        category: finance,     priority: 2, parent_company: null }
+  - { domain: monzo.com,         name: Monzo,        category: finance,     priority: 2, parent_company: null }
+  - { domain: n26.com,           name: N26,          category: finance,     priority: 2, parent_company: null }
+  - { domain: coinbase.com,      name: Coinbase,     category: finance,     priority: 2, parent_company: null }
+  - { domain: binance.com,       name: Binance,      category: finance,     priority: 2, parent_company: null }
+  - { domain: kraken.com,        name: Kraken,       category: finance,     priority: 3, parent_company: null }
+  - { domain: gemini.com,        name: Gemini,       category: finance,     priority: 3, parent_company: null }
+  - { domain: wealthfront.com,   name: Wealthfront,  category: finance,     priority: 3, parent_company: null }
+  - { domain: betterment.com,    name: Betterment,   category: finance,     priority: 3, parent_company: null }
+  - { domain: plaid.com,         name: Plaid,        category: finance,     priority: 3, parent_company: null }
+  - { domain: affirm.com,        name: Affirm,       category: finance,     priority: 3, parent_company: null }
+  - { domain: klarna.com,        name: Klarna,       category: finance,     priority: 3, parent_company: null }
+  - { domain: afterpay.com,      name: Afterpay,     category: finance,     priority: 3, parent_company: block }
+  - { domain: nubank.com.br,     name: Nubank,       category: finance,     priority: 3, parent_company: null }
+  - { domain: squareup.com,      name: Square,       category: finance,     priority: 3, parent_company: block }
+  - { domain: americanexpress.com, name: American Express, category: finance, priority: 3, parent_company: null }
+  - { domain: visa.com,          name: Visa,         category: finance,     priority: 3, parent_company: null }
+  - { domain: mastercard.com,    name: Mastercard,   category: finance,     priority: 3, parent_company: null }
+  - { domain: discover.com,      name: Discover,     category: finance,     priority: 3, parent_company: null }
+  - { domain: capitalone.com,    name: Capital One,  category: finance,     priority: 3, parent_company: null }
+  - { domain: chase.com,         name: Chase,        category: finance,     priority: 3, parent_company: null }
+  - { domain: sofi.com,          name: SoFi,         category: finance,     priority: 3, parent_company: null }
+  - { domain: block.xyz,         name: Block,        category: finance,     priority: 3, parent_company: null }
+
+  # ─────────────────────────── Productivity & work SaaS ──────────────────────
+  - { domain: google.com,        name: Google,       category: productivity, priority: 1, parent_company: alphabet,
+      policy_urls: [https://policies.google.com/privacy] }
+  - { domain: microsoft.com,     name: Microsoft,    category: productivity, priority: 1, parent_company: null,
+      policy_urls: [https://privacy.microsoft.com/en-us/privacystatement] }
+  - { domain: slack.com,         name: Slack,        category: productivity, priority: 1, parent_company: salesforce,
+      policy_urls: [https://slack.com/trust/privacy/privacy-policy,
+                    https://slack.com/trust/compliance/subprocessors] }
+  - { domain: zoom.us,           name: Zoom,         category: productivity, priority: 1, parent_company: null,
+      policy_urls: [https://zoom.us/en/trust/privacy/,
+                    https://explore.zoom.us/en/trust/sub-processors/] }
+  - { domain: notion.so,         name: Notion,       category: productivity, priority: 1, parent_company: null,
+      policy_urls: [https://www.notion.so/notion/Privacy-Policy-3468d120cf614d4c9014c09f6adc9091,
+                    https://www.notion.so/Subprocessors-List-9c2f2d24b3ce4c3293a320d2d14e8ec1] }
+  - { domain: apple.com,         name: Apple,        category: productivity, priority: 2, parent_company: null }
+  - { domain: dropbox.com,       name: Dropbox,      category: productivity, priority: 2, parent_company: null }
+  - { domain: atlassian.com,     name: Atlassian,    category: productivity, priority: 2, parent_company: null }
+  - { domain: asana.com,         name: Asana,        category: productivity, priority: 2, parent_company: null }
+  - { domain: monday.com,        name: Monday,       category: productivity, priority: 2, parent_company: null }
+  - { domain: trello.com,        name: Trello,       category: productivity, priority: 2, parent_company: atlassian }
+  - { domain: linear.app,        name: Linear,       category: productivity, priority: 2, parent_company: null }
+  - { domain: clickup.com,       name: ClickUp,      category: productivity, priority: 2, parent_company: null }
+  - { domain: airtable.com,      name: Airtable,     category: productivity, priority: 2, parent_company: null }
+  - { domain: figma.com,         name: Figma,        category: productivity, priority: 2, parent_company: null }
+  - { domain: canva.com,         name: Canva,        category: productivity, priority: 2, parent_company: null }
+  - { domain: calendly.com,      name: Calendly,     category: productivity, priority: 2, parent_company: null }
+  - { domain: zapier.com,        name: Zapier,       category: productivity, priority: 2, parent_company: null }
+  - { domain: adobe.com,         name: Adobe,        category: productivity, priority: 2, parent_company: null }
+  - { domain: evernote.com,      name: Evernote,     category: productivity, priority: 3, parent_company: null }
+  - { domain: todoist.com,       name: Todoist,      category: productivity, priority: 3, parent_company: null }
+  - { domain: loom.com,          name: Loom,         category: productivity, priority: 3, parent_company: atlassian }
+  - { domain: miro.com,          name: Miro,         category: productivity, priority: 3, parent_company: null }
+  - { domain: webflow.com,       name: Webflow,      category: productivity, priority: 3, parent_company: null }
+  - { domain: squarespace.com,   name: Squarespace,  category: productivity, priority: 3, parent_company: null }
+  - { domain: wix.com,           name: Wix,          category: productivity, priority: 3, parent_company: null }
+  - { domain: wordpress.com,     name: WordPress.com, category: productivity, priority: 3, parent_company: null }
+  - { domain: substack.com,      name: Substack,     category: productivity, priority: 3, parent_company: null }
+  - { domain: beehiiv.com,       name: Beehiiv,      category: productivity, priority: 3, parent_company: null }
+  - { domain: mailchimp.com,     name: Mailchimp,    category: productivity, priority: 3, parent_company: null }
+  - { domain: convertkit.com,    name: ConvertKit,   category: productivity, priority: 3, parent_company: null }
+  - { domain: activecampaign.com, name: ActiveCampaign, category: productivity, priority: 3, parent_company: null }
+  - { domain: hubspot.com,       name: HubSpot,      category: productivity, priority: 3, parent_company: null }
+  - { domain: salesforce.com,    name: Salesforce,   category: productivity, priority: 3, parent_company: null }
+  - { domain: intercom.com,      name: Intercom,     category: productivity, priority: 3, parent_company: null }
+  - { domain: zendesk.com,       name: Zendesk,      category: productivity, priority: 3, parent_company: null }
+  - { domain: freshworks.com,    name: Freshworks,   category: productivity, priority: 3, parent_company: null }
+  - { domain: docusign.com,      name: DocuSign,     category: productivity, priority: 3, parent_company: null }
+  - { domain: 1password.com,     name: 1Password,    category: productivity, priority: 3, parent_company: null }
+  - { domain: lastpass.com,      name: LastPass,     category: productivity, priority: 3, parent_company: null }
+  - { domain: bitwarden.com,     name: Bitwarden,    category: productivity, priority: 3, parent_company: null }
+
+  # ─────────────────────────── Dating, health & fitness ──────────────────────
+  - { domain: tinder.com,        name: Tinder,       category: dating,      priority: 1, parent_company: match-group,
+      policy_urls: [https://policies.tinder.com/privacy/] }
+  - { domain: bumble.com,        name: Bumble,       category: dating,      priority: 1, parent_company: null,
+      policy_urls: [https://bumble.com/en/privacy] }
+  - { domain: hinge.co,          name: Hinge,        category: dating,      priority: 2, parent_company: match-group }
+  - { domain: grindr.com,        name: Grindr,       category: dating,      priority: 2, parent_company: null }
+  - { domain: okcupid.com,       name: OkCupid,      category: dating,      priority: 3, parent_company: match-group }
+  - { domain: match.com,         name: Match.com,    category: dating,      priority: 3, parent_company: match-group }
+  - { domain: strava.com,        name: Strava,       category: health,      priority: 2, parent_company: null }
+  - { domain: myfitnesspal.com,  name: MyFitnessPal, category: health,      priority: 2, parent_company: null }
+  - { domain: fitbit.com,        name: Fitbit,       category: health,      priority: 2, parent_company: alphabet }
+  - { domain: ouraring.com,      name: Oura,         category: health,      priority: 2, parent_company: null }
+  - { domain: whoop.com,         name: Whoop,        category: health,      priority: 3, parent_company: null }
+  - { domain: onepeloton.com,    name: Peloton,      category: health,      priority: 3, parent_company: null }
+  - { domain: noom.com,          name: Noom,         category: health,      priority: 3, parent_company: null }
+  - { domain: calm.com,          name: Calm,         category: health,      priority: 3, parent_company: null }
+  - { domain: headspace.com,     name: Headspace,    category: health,      priority: 3, parent_company: null }
+  - { domain: 23andme.com,       name: 23andMe,      category: health,      priority: 2, parent_company: null,
+      note: "Genomic data — high-sensitivity flows of interest." }
+  - { domain: ancestry.com,      name: Ancestry,     category: health,      priority: 3, parent_company: null }
+
+  # ─────────────────────────── Dev, cloud & infra ───────────────────────────
+  - { domain: github.com,        name: GitHub,       category: dev,         priority: 1, parent_company: microsoft,
+      policy_urls: [https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement,
+                    https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors-and-cookies] }
+  - { domain: cloudflare.com,    name: Cloudflare,   category: dev,         priority: 1, parent_company: null,
+      policy_urls: [https://www.cloudflare.com/privacypolicy/,
+                    https://www.cloudflare.com/cloudflare-customer-subprocessors/] }
+  - { domain: vercel.com,        name: Vercel,       category: dev,         priority: 2, parent_company: null }
+  - { domain: netlify.com,       name: Netlify,      category: dev,         priority: 2, parent_company: null }
+  - { domain: gitlab.com,        name: GitLab,       category: dev,         priority: 2, parent_company: null }
+  - { domain: fastly.com,        name: Fastly,       category: dev,         priority: 2, parent_company: null }
+  - { domain: digitalocean.com,  name: DigitalOcean, category: dev,         priority: 3, parent_company: null }
+  - { domain: render.com,        name: Render,       category: dev,         priority: 3, parent_company: null }
+  - { domain: railway.app,       name: Railway,      category: dev,         priority: 3, parent_company: null }
+  - { domain: fly.io,            name: Fly.io,       category: dev,         priority: 3, parent_company: null }
+  - { domain: supabase.com,      name: Supabase,     category: dev,         priority: 3, parent_company: null }
+  - { domain: planetscale.com,   name: PlanetScale,  category: dev,         priority: 3, parent_company: null }
+  - { domain: neon.tech,         name: Neon,         category: dev,         priority: 3, parent_company: null }
+  - { domain: mongodb.com,       name: MongoDB,      category: dev,         priority: 3, parent_company: null }
+  - { domain: docker.com,        name: Docker,       category: dev,         priority: 3, parent_company: null }
+  - { domain: jetbrains.com,     name: JetBrains,    category: dev,         priority: 3, parent_company: null }
+  - { domain: sentry.io,         name: Sentry,       category: dev,         priority: 3, parent_company: null }
+  - { domain: datadoghq.com,     name: Datadog,      category: dev,         priority: 3, parent_company: null }
+  - { domain: newrelic.com,      name: New Relic,    category: dev,         priority: 3, parent_company: null }
+  - { domain: pagerduty.com,     name: PagerDuty,    category: dev,         priority: 3, parent_company: null }
+  - { domain: heroku.com,        name: Heroku,       category: dev,         priority: 3, parent_company: salesforce }
+  - { domain: circleci.com,      name: CircleCI,     category: dev,         priority: 3, parent_company: null }
+  - { domain: travis-ci.com,     name: Travis CI,    category: dev,         priority: 3, parent_company: null }
+  - { domain: bitbucket.org,     name: Bitbucket,    category: dev,         priority: 3, parent_company: atlassian }
+  - { domain: stackoverflow.com, name: Stack Overflow, category: dev,       priority: 3, parent_company: null }
+
+  # ─────────────────────────── Gaming ──────────────────────────────────────
+  - { domain: roblox.com,        name: Roblox,       category: gaming,      priority: 1, parent_company: null,
+      policy_urls: [https://en.help.roblox.com/hc/en-us/articles/115004630823] }
+  - { domain: epicgames.com,     name: Epic Games,   category: gaming,      priority: 1, parent_company: null,
+      policy_urls: [https://www.epicgames.com/site/en-US/privacypolicy] }
+  - { domain: store.steampowered.com, name: Steam,   category: gaming,      priority: 1, parent_company: null,
+      policy_urls: [https://store.steampowered.com/privacy_agreement/] }
+  - { domain: playstation.com,   name: PlayStation Network, category: gaming, priority: 2, parent_company: sony }
+  - { domain: xbox.com,          name: Xbox,         category: gaming,      priority: 2, parent_company: microsoft }
+  - { domain: nintendo.com,      name: Nintendo,     category: gaming,      priority: 2, parent_company: null }
+  - { domain: riotgames.com,     name: Riot Games,   category: gaming,      priority: 2, parent_company: tencent }
+  - { domain: blizzard.com,      name: Blizzard,     category: gaming,      priority: 2, parent_company: microsoft }
+  - { domain: activision.com,    name: Activision,   category: gaming,      priority: 3, parent_company: microsoft }
+  - { domain: ea.com,            name: EA,           category: gaming,      priority: 3, parent_company: null }
+  - { domain: ubisoft.com,       name: Ubisoft,      category: gaming,      priority: 3, parent_company: null }
+  - { domain: rockstargames.com, name: Rockstar,     category: gaming,      priority: 3, parent_company: null }
+  - { domain: minecraft.net,     name: Minecraft,    category: gaming,      priority: 3, parent_company: microsoft }
+  - { domain: hoyoverse.com,     name: HoYoverse,    category: gaming,      priority: 3, parent_company: null }
+  - { domain: itch.io,           name: Itch.io,      category: gaming,      priority: 3, parent_company: null }
+  - { domain: gog.com,           name: GOG,          category: gaming,      priority: 3, parent_company: null }
+  - { domain: humblebundle.com,  name: Humble Bundle, category: gaming,     priority: 3, parent_company: null }
+  - { domain: supercell.com,     name: Supercell,    category: gaming,      priority: 3, parent_company: tencent }
+  - { domain: king.com,          name: King,         category: gaming,      priority: 3, parent_company: microsoft }
+  - { domain: zynga.com,         name: Zynga,        category: gaming,      priority: 3, parent_company: null }
+
+  # ─────────────────────────── News & reference ────────────────────────────
+  - { domain: nytimes.com,       name: NYTimes,      category: news,        priority: 2, parent_company: null }
+  - { domain: washingtonpost.com, name: Washington Post, category: news,    priority: 2, parent_company: null }
+  - { domain: theguardian.com,   name: Guardian,     category: news,        priority: 2, parent_company: null }
+  - { domain: bbc.com,           name: BBC,          category: news,        priority: 2, parent_company: null }
+  - { domain: cnn.com,           name: CNN,          category: news,        priority: 2, parent_company: warner-bros-discovery }
+  - { domain: bloomberg.com,     name: Bloomberg,    category: news,        priority: 2, parent_company: null }
+  - { domain: reuters.com,       name: Reuters,      category: news,        priority: 3, parent_company: null }
+  - { domain: ft.com,            name: Financial Times, category: news,     priority: 3, parent_company: null }
+  - { domain: wsj.com,           name: WSJ,          category: news,        priority: 3, parent_company: null }
+  - { domain: theverge.com,      name: The Verge,    category: news,        priority: 3, parent_company: null }
+  - { domain: wikipedia.org,     name: Wikipedia,    category: reference,   priority: 3, parent_company: null }
+  - { domain: medium.com,        name: Medium,       category: reference,   priority: 3, parent_company: null }
+  - { domain: economist.com,     name: The Economist, category: news,       priority: 3, parent_company: null }
+  - { domain: vox.com,           name: Vox,          category: news,        priority: 3, parent_company: null }
+  - { domain: huffpost.com,      name: HuffPost,     category: news,        priority: 3, parent_company: null }
+
+  # ─────────────────────────── Education ──────────────────────────────────
+  - { domain: duolingo.com,      name: Duolingo,     category: education,   priority: 2, parent_company: null }
+  - { domain: khanacademy.org,   name: Khan Academy, category: education,   priority: 2, parent_company: null }
+  - { domain: coursera.org,      name: Coursera,     category: education,   priority: 2, parent_company: null }
+  - { domain: udemy.com,         name: Udemy,        category: education,   priority: 3, parent_company: null }
+  - { domain: edx.org,           name: edX,          category: education,   priority: 3, parent_company: null }
+  - { domain: skillshare.com,    name: Skillshare,   category: education,   priority: 3, parent_company: null }
+  - { domain: masterclass.com,   name: MasterClass,  category: education,   priority: 3, parent_company: null }
+  - { domain: codecademy.com,    name: Codecademy,   category: education,   priority: 3, parent_company: null }
+  - { domain: freecodecamp.org,  name: freeCodeCamp, category: education,   priority: 3, parent_company: null }
+  - { domain: brilliant.org,     name: Brilliant,    category: education,   priority: 3, parent_company: null }
+  - { domain: memrise.com,       name: Memrise,      category: education,   priority: 3, parent_company: null }
+  - { domain: babbel.com,        name: Babbel,       category: education,   priority: 3, parent_company: null }
+  - { domain: rosettastone.com,  name: Rosetta Stone, category: education,  priority: 3, parent_company: null }
+  - { domain: grammarly.com,     name: Grammarly,    category: education,   priority: 3, parent_company: null }
+  - { domain: chegg.com,         name: Chegg,        category: education,   priority: 3, parent_company: null }
+
+  # ─────────────────────────── Telecom / ISP ──────────────────────────────
+  - { domain: verizon.com,       name: Verizon,      category: telecom,     priority: 3, parent_company: null }
+  - { domain: att.com,            name: AT&T,         category: telecom,     priority: 3, parent_company: null }
+  - { domain: t-mobile.com,      name: T-Mobile,     category: telecom,     priority: 3, parent_company: null }
+  - { domain: xfinity.com,       name: Xfinity,      category: telecom,     priority: 3, parent_company: comcast }
+  - { domain: vodafone.com,      name: Vodafone,     category: telecom,     priority: 3, parent_company: null }
+  - { domain: o2.co.uk,          name: O2,           category: telecom,     priority: 3, parent_company: null }
+  - { domain: ee.co.uk,          name: EE,           category: telecom,     priority: 3, parent_company: null }
+  - { domain: three.co.uk,       name: Three UK,     category: telecom,     priority: 3, parent_company: null }
+  - { domain: bt.com,            name: BT,           category: telecom,     priority: 3, parent_company: null }
+  - { domain: orange.fr,         name: Orange,       category: telecom,     priority: 3, parent_company: null }
+
+  # ─────────────────────────── Other consumer & misc ───────────────────────
+  - { domain: yelp.com,          name: Yelp,         category: other,       priority: 3, parent_company: null }
+  - { domain: eventbrite.com,    name: Eventbrite,   category: other,       priority: 3, parent_company: null }
+  - { domain: ticketmaster.com,  name: Ticketmaster, category: other,       priority: 2, parent_company: null }
+  - { domain: stubhub.com,       name: StubHub,      category: other,       priority: 3, parent_company: null }
+  - { domain: onlyfans.com,      name: OnlyFans,     category: other,       priority: 2, parent_company: null }
+  - { domain: patreon.com,       name: Patreon,      category: other,       priority: 2, parent_company: null }
+  - { domain: kickstarter.com,   name: Kickstarter,  category: other,       priority: 3, parent_company: null }
+  - { domain: gofundme.com,      name: GoFundMe,     category: other,       priority: 3, parent_company: null }
+  - { domain: buzzfeed.com,      name: BuzzFeed,     category: other,       priority: 3, parent_company: null }
+  - { domain: quora.com,         name: Quora,        category: reference,   priority: 3, parent_company: null }
+  - { domain: pornhub.com,       name: Pornhub,      category: other,       priority: 2, parent_company: null }

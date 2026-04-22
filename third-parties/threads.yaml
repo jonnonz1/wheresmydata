@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: threads
+name: Threads
+website: threads.net
+logo: logos/threads.svg
+category: commerce
+headquarters:
+  country: US
+  city: Menlo Park
+data_regions: [US, IE, SG]
+parent_company: meta
+founded: 2023
+public: false
+description_short: Meta's text-focused social app, launched July 2023. Tightly integrated with Instagram — sign-in requires an Instagram account.
+risks:
+  sells_data: false
+  shares_with_advertisers: true
+notes: Threads is a Meta product. Requires Instagram account to sign up.

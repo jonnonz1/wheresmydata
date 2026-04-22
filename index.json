@@ -1,0 +1,881 @@
+{
+  "version": 1,
+  "generated_at": "2026-04-21T01:32:41.125Z",
+  "companies": {
+    "facebook.com": {
+      "domain": "facebook.com",
+      "name": "Facebook",
+      "aliases": [
+        "meta.com"
+      ],
+      "category": "social",
+      "country": "US",
+      "vendors": [
+        "instagram",
+        "whatsapp",
+        "messenger",
+        "threads"
+      ],
+      "flows": [
+        {
+          "to": "instagram",
+          "data": [
+            "content",
+            "connections",
+            "activity",
+            "device_info"
+          ],
+          "purpose": "meta_family_sharing",
+          "optional": false,
+          "evidence": {
+            "section": "How does Meta share information with Other Meta Companies?",
+            "quote": "We share information across the different Meta Products, including the information collected on Instagram, Messenger and other Meta Products."
+          }
+        },
+        {
+          "to": "whatsapp",
+          "data": [
+            "connections",
+            "device_info",
+            "activity"
+          ],
+          "purpose": "meta_family_sharing",
+          "optional": false,
+          "evidence": {
+            "section": "How does Meta share information with Other Meta Companies?",
+            "quote": "We share information across the different Meta Products, including the information collected on Instagram, Messenger and other Meta Products."
+          }
+        },
+        {
+          "to": "messenger",
+          "data": [
+            "content",
+            "connections",
+            "activity",
+            "device_info"
+          ],
+          "purpose": "meta_family_sharing",
+          "optional": false,
+          "evidence": {
+            "section": "How does Meta share information with Other Meta Companies?",
+            "quote": "We share information across the different Meta Products, including the information collected on Instagram, Messenger and other Meta Products."
+          }
+        },
+        {
+          "to": "threads",
+          "data": [
+            "content",
+            "connections",
+            "activity"
+          ],
+          "purpose": "meta_family_sharing",
+          "optional": false,
+          "evidence": {
+            "section": "How does Meta share information with Other Meta Companies?",
+            "quote": "We share information across the different Meta Products, including the information collected on Instagram, Messenger and other Meta Products."
+          }
+        }
+      ]
+    },
+    "shopify.com": {
+      "domain": "shopify.com",
+      "name": "Shopify",
+      "aliases": [
+        "shop.app"
+      ],
+      "category": "commerce",
+      "country": "CA",
+      "vendors": [
+        "aws",
+        "cloudflare",
+        "google-cloud",
+        "nebius",
+        "adyen",
+        "twilio",
+        "mailgun",
+        "openai",
+        "anthropic",
+        "microsoft",
+        "groq"
+      ],
+      "flows": [
+        {
+          "to": "aws",
+          "data": [
+            "profile_contact",
+            "device_info",
+            "payment_info",
+            "shopping_activity",
+            "support_messages",
+            "privacy_preferences",
+            "social_profile",
+            "email_content"
+          ],
+          "purpose": "cloud_hosting",
+          "optional": false,
+          "evidence": {
+            "section": "Subprocessors — Third-party subprocessors",
+            "quote": "Amazon Web Services, Inc. — Cloud hosting — USA — All platform data"
+          }
+        },
+        {
+          "to": "cloudflare",
+          "data": [
+            "profile_contact",
+            "device_info",
+            "payment_info",
+            "shopping_activity",
+            "support_messages",
+            "privacy_preferences",
+            "social_profile",
+            "email_content"
+          ],
+          "purpose": "ddos_protection",
+          "optional": false,
+          "evidence": {
+            "section": "Subprocessors — Third-party subprocessors",
+            "quote": "Cloudflare, Inc. — Load balancing and DDoS protection — USA — All platform data"
+          }
+        },
+        {
+          "to": "google-cloud",
+          "data": [
+            "profile_contact",
+            "device_info",
+            "payment_info",
+            "shopping_activity",
+            "support_messages",
+            "privacy_preferences",
+            "social_profile",
+            "email_content"
+          ],
+          "purpose": "cloud_hosting",
+          "optional": false,
+          "evidence": {
+            "section": "Subprocessors — Third-party subprocessors",
+            "quote": "Google Cloud Canada Corporation — Cloud hosting and data processing — Canada — All platform data"
+          }
+        },
+        {
+          "to": "nebius",
+          "data": [
+            "profile_contact",
+            "device_info",
+            "payment_info",
+            "shopping_activity",
+            "support_messages",
+            "privacy_preferences",
+            "social_profile",
+            "email_content"
+          ],
+          "purpose": "compute",
+          "optional": false,
+          "evidence": {
+            "section": "Subprocessors — Third-party subprocessors",
+            "quote": "Nebius B.V. — Optimizing computational workloads and hosting technical environments — Netherlands — All platform data"
+          }
+        },
+        {
+          "to": "adyen",
+          "data": [
+            "profile_contact",
+            "payment_info"
+          ],
+          "purpose": "payment_processing",
+          "optional": true,
+          "evidence": {
+            "section": "Subprocessors — Third-party subprocessors",
+            "quote": "Adyen N.V. — Supporting payment functionality — Netherlands — Personal data as necessary to provide Shopify Payments functionality"
+          }
+        },
+        {
+          "to": "twilio",
+          "data": [
+            "profile_contact"
+          ],
+          "purpose": "messaging",
+          "optional": false,
+          "evidence": {
+            "section": "Subprocessors — Third-party subprocessors",
+            "quote": "Twilio Inc. — Email and SMS transmission — USA — Personal data as necessary to provide messaging functionality"
+          }
+        },
+        {
+          "to": "mailgun",
+          "data": [
+            "profile_contact"
+          ],
+          "purpose": "messaging",
+          "optional": false,
+          "evidence": {
+            "section": "Subprocessors — Third-party subprocessors",
+            "quote": "Mailgun Technologies, Inc. — Email and SMS transmission — USA — Personal data as necessary to provide messaging functionality"
+          }
+        },
+        {
+          "to": "openai",
+          "data": [
+            "profile_contact",
+            "shopping_activity",
+            "support_messages"
+          ],
+          "purpose": "ai_assistant",
+          "optional": true,
+          "evidence": {
+            "section": "Subprocessors — Third-party subprocessors",
+            "quote": "OpenAI, L.L.C. — Conversational artificial intelligence services — USA — Personal data if input to or included in a response by Shopify Sidekick"
+          }
+        },
+        {
+          "to": "anthropic",
+          "data": [
+            "profile_contact",
+            "shopping_activity",
+            "support_messages"
+          ],
+          "purpose": "ai_assistant",
+          "optional": true,
+          "evidence": {
+            "section": "Subprocessors — Third-party subprocessors",
+            "quote": "Anthropic PBC — Conversational artificial intelligence services — USA — Personal data if input to or included in a response by Shopify Sidekick"
+          }
+        },
+        {
+          "to": "microsoft",
+          "data": [
+            "profile_contact",
+            "shopping_activity",
+            "support_messages"
+          ],
+          "purpose": "ai_assistant",
+          "optional": true,
+          "evidence": {
+            "section": "Subprocessors — Third-party subprocessors",
+            "quote": "Microsoft Corporation — Conversational artificial intelligence services — USA — Personal data if input to or included in a response by Shopify Sidekick"
+          }
+        },
+        {
+          "to": "groq",
+          "data": [
+            "profile_contact",
+            "device_info",
+            "payment_info",
+            "shopping_activity",
+            "support_messages",
+            "privacy_preferences",
+            "social_profile",
+            "email_content"
+          ],
+          "purpose": "ai_services",
+          "optional": false,
+          "evidence": {
+            "section": "Subprocessors — Third-party subprocessors",
+            "quote": "Groq, Inc. — Artificial intelligence services — USA — All platform data"
+          }
+        }
+      ]
+    },
+    "spotify.com": {
+      "domain": "spotify.com",
+      "name": "Spotify",
+      "aliases": [],
+      "category": "media",
+      "country": "SE",
+      "vendors": [
+        "google-cloud",
+        "google-ads",
+        "amazon-ads",
+        "microsoft-ads",
+        "criteo",
+        "adobe",
+        "the-trade-desk",
+        "liveramp",
+        "nielsen",
+        "doubleverify",
+        "integral-ad-science"
+      ],
+      "flows": [
+        {
+          "to": "google-cloud",
+          "data": [
+            "usage_data",
+            "device_info",
+            "address_data"
+          ],
+          "purpose": "security_and_verification",
+          "optional": false,
+          "evidence": {
+            "section": "Privacy Policy — How We Share Your Personal Data",
+            "quote": "service providers that assist in protecting and securing our systems and services (e.g. Google's reCAPTCHA) and third party application to help you verify your address, such as Google Maps"
+          }
+        },
+        {
+          "to": "google-ads",
+          "data": [
+            "usage_data",
+            "device_info"
+          ],
+          "purpose": "advertising",
+          "optional": true,
+          "evidence": {
+            "section": "Cookie Policy — Cookies Vendor List",
+            "quote": "Google Advertising Products"
+          }
+        },
+        {
+          "to": "amazon-ads",
+          "data": [
+            "usage_data",
+            "device_info"
+          ],
+          "purpose": "advertising",
+          "optional": true,
+          "evidence": {
+            "section": "Cookie Policy — Cookies Vendor List",
+            "quote": "Amazon Advertising"
+          }
+        },
+        {
+          "to": "microsoft-ads",
+          "data": [
+            "usage_data",
+            "device_info"
+          ],
+          "purpose": "advertising",
+          "optional": true,
+          "evidence": {
+            "section": "Cookie Policy — Cookies Vendor List",
+            "quote": "Microsoft Advertising"
+          }
+        },
+        {
+          "to": "criteo",
+          "data": [
+            "usage_data",
+            "device_info"
+          ],
+          "purpose": "advertising_retargeting",
+          "optional": true,
+          "evidence": {
+            "section": "Cookie Policy — Cookies Vendor List",
+            "quote": "Criteo SA"
+          }
+        },
+        {
+          "to": "adobe",
+          "data": [
+            "usage_data",
+            "device_info"
+          ],
+          "purpose": "advertising",
+          "optional": true,
+          "evidence": {
+            "section": "Cookie Policy — Cookies Vendor List",
+            "quote": "Adobe Advertising Cloud, Adobe Audience Manager, Adobe Experience Platform"
+          }
+        },
+        {
+          "to": "the-trade-desk",
+          "data": [
+            "usage_data",
+            "device_info"
+          ],
+          "purpose": "advertising_dsp",
+          "optional": true,
+          "evidence": {
+            "section": "Cookie Policy — Cookies Vendor List",
+            "quote": "The UK Trade Desk Ltd"
+          }
+        },
+        {
+          "to": "liveramp",
+          "data": [
+            "usage_data",
+            "device_info"
+          ],
+          "purpose": "identity_resolution",
+          "optional": true,
+          "evidence": {
+            "section": "Cookie Policy — Cookies Vendor List",
+            "quote": "LiveRamp"
+          }
+        },
+        {
+          "to": "nielsen",
+          "data": [
+            "usage_data",
+            "device_info"
+          ],
+          "purpose": "audience_measurement",
+          "optional": true,
+          "evidence": {
+            "section": "Cookie Policy — Cookies Vendor List",
+            "quote": "Nielsen International SA, Nielsen Media Research Ltd."
+          }
+        },
+        {
+          "to": "doubleverify",
+          "data": [
+            "device_info"
+          ],
+          "purpose": "ad_verification",
+          "optional": true,
+          "evidence": {
+            "section": "Cookie Policy — Cookies Vendor List",
+            "quote": "DoubleVerify Inc."
+          }
+        },
+        {
+          "to": "integral-ad-science",
+          "data": [
+            "device_info"
+          ],
+          "purpose": "ad_verification",
+          "optional": true,
+          "evidence": {
+            "section": "Cookie Policy — Cookies Vendor List",
+            "quote": "Integral Ad Science"
+          }
+        }
+      ]
+    }
+  },
+  "vendors": {
+    "adobe": {
+      "id": "adobe",
+      "name": "Adobe Advertising Cloud",
+      "logo": "logos/adobe.svg",
+      "category": "advertising",
+      "country": "US",
+      "tracker_domains": [
+        "demdex.net",
+        "everesttech.net",
+        "omtrdc.net",
+        "2o7.net"
+      ],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": true
+      }
+    },
+    "adyen": {
+      "id": "adyen",
+      "name": "Adyen",
+      "logo": "logos/adyen.svg",
+      "category": "payment",
+      "country": "NL",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": false
+      }
+    },
+    "amazon-ads": {
+      "id": "amazon-ads",
+      "name": "Amazon Advertising",
+      "logo": "logos/amazon-ads.svg",
+      "category": "advertising",
+      "country": "US",
+      "tracker_domains": [
+        "amazon-adsystem.com",
+        "assoc-amazon.com"
+      ],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": true
+      }
+    },
+    "anthropic": {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "logo": "logos/anthropic.svg",
+      "category": "ai",
+      "country": "US",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": false
+      }
+    },
+    "aws": {
+      "id": "aws",
+      "name": "Amazon Web Services",
+      "logo": "logos/aws.svg",
+      "category": "hosting",
+      "country": "US",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": false
+      }
+    },
+    "cloudflare": {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "logo": "logos/cloudflare.svg",
+      "category": "cdn",
+      "country": "US",
+      "tracker_domains": [
+        "cloudflareinsights.com"
+      ],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": false
+      }
+    },
+    "criteo": {
+      "id": "criteo",
+      "name": "Criteo",
+      "logo": "logos/criteo.svg",
+      "category": "advertising",
+      "country": "FR",
+      "tracker_domains": [
+        "criteo.com",
+        "criteo.net",
+        "bidswitch.net"
+      ],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": true
+      }
+    },
+    "doubleverify": {
+      "id": "doubleverify",
+      "name": "DoubleVerify",
+      "logo": "logos/doubleverify.svg",
+      "category": "analytics",
+      "country": "US",
+      "tracker_domains": [
+        "doubleverify.com",
+        "dvtps.com"
+      ],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": true
+      }
+    },
+    "google-ads": {
+      "id": "google-ads",
+      "name": "Google Advertising Products",
+      "logo": "logos/google-ads.svg",
+      "category": "advertising",
+      "country": "US",
+      "tracker_domains": [
+        "googleadservices.com",
+        "googlesyndication.com",
+        "doubleclick.net"
+      ],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": true,
+        "retention_default": "P2Y"
+      }
+    },
+    "google-analytics": {
+      "id": "google-analytics",
+      "name": "Google Analytics",
+      "logo": "logos/google-analytics.svg",
+      "category": "analytics",
+      "country": "US",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": true,
+        "retention_default": "P14M"
+      }
+    },
+    "google-cloud": {
+      "id": "google-cloud",
+      "name": "Google Cloud",
+      "logo": "logos/google-cloud.svg",
+      "category": "hosting",
+      "country": "US",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": false
+      }
+    },
+    "groq": {
+      "id": "groq",
+      "name": "Groq",
+      "logo": "logos/groq.svg",
+      "category": "ai",
+      "country": "US",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": false
+      }
+    },
+    "hcl": {
+      "id": "hcl",
+      "name": "HCL Technologies",
+      "logo": "logos/hcl.svg",
+      "category": "support",
+      "country": "IN",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": false
+      }
+    },
+    "instagram": {
+      "id": "instagram",
+      "name": "Instagram",
+      "logo": "logos/instagram.svg",
+      "category": "commerce",
+      "country": "US",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": true
+      }
+    },
+    "integral-ad-science": {
+      "id": "integral-ad-science",
+      "name": "Integral Ad Science",
+      "logo": "logos/integral-ad-science.svg",
+      "category": "analytics",
+      "country": "US",
+      "tracker_domains": [
+        "adsafeprotected.com",
+        "iasds01.com"
+      ],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": true
+      }
+    },
+    "liveramp": {
+      "id": "liveramp",
+      "name": "LiveRamp",
+      "logo": "logos/liveramp.svg",
+      "category": "attribution",
+      "country": "US",
+      "tracker_domains": [
+        "rlcdn.com",
+        "liveramp.com",
+        "pippio.com"
+      ],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": true
+      }
+    },
+    "mailgun": {
+      "id": "mailgun",
+      "name": "Mailgun",
+      "logo": "logos/mailgun.svg",
+      "category": "email",
+      "country": "US",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": false
+      }
+    },
+    "messenger": {
+      "id": "messenger",
+      "name": "Messenger",
+      "logo": "logos/messenger.svg",
+      "category": "communication",
+      "country": "US",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": true
+      }
+    },
+    "meta-pixel": {
+      "id": "meta-pixel",
+      "name": "Meta Pixel",
+      "logo": "logos/meta-pixel.svg",
+      "category": "advertising",
+      "country": "US",
+      "tracker_domains": [
+        "connect.facebook.net",
+        "facebook.net",
+        "fbcdn.net"
+      ],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": true,
+        "retention_default": "P2Y"
+      }
+    },
+    "microsoft-ads": {
+      "id": "microsoft-ads",
+      "name": "Microsoft Advertising",
+      "logo": "logos/microsoft-ads.svg",
+      "category": "advertising",
+      "country": "US",
+      "tracker_domains": [
+        "bat.bing.com",
+        "clarity.ms"
+      ],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": true
+      }
+    },
+    "microsoft": {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "logo": "logos/microsoft.svg",
+      "category": "ai",
+      "country": "US",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": false
+      }
+    },
+    "nebius": {
+      "id": "nebius",
+      "name": "Nebius",
+      "logo": "logos/nebius.svg",
+      "category": "hosting",
+      "country": "NL",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": false
+      }
+    },
+    "nielsen": {
+      "id": "nielsen",
+      "name": "Nielsen",
+      "logo": "logos/nielsen.svg",
+      "category": "analytics",
+      "country": "US",
+      "tracker_domains": [
+        "imrworldwide.com"
+      ],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": true
+      }
+    },
+    "openai": {
+      "id": "openai",
+      "name": "OpenAI",
+      "logo": "logos/openai.svg",
+      "category": "ai",
+      "country": "US",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": false
+      }
+    },
+    "stripe": {
+      "id": "stripe",
+      "name": "Stripe",
+      "logo": "logos/stripe.svg",
+      "category": "payment",
+      "country": "US",
+      "tracker_domains": [
+        "js.stripe.com",
+        "m.stripe.com",
+        "m.stripe.network",
+        "q.stripe.com"
+      ],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": false,
+        "retention_default": "P7Y"
+      }
+    },
+    "the-trade-desk": {
+      "id": "the-trade-desk",
+      "name": "The Trade Desk",
+      "logo": "logos/the-trade-desk.svg",
+      "category": "advertising",
+      "country": "US",
+      "tracker_domains": [
+        "adsrvr.org"
+      ],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": true
+      }
+    },
+    "threads": {
+      "id": "threads",
+      "name": "Threads",
+      "logo": "logos/threads.svg",
+      "category": "commerce",
+      "country": "US",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": true
+      }
+    },
+    "twilio": {
+      "id": "twilio",
+      "name": "Twilio",
+      "logo": "logos/twilio.svg",
+      "category": "communication",
+      "country": "US",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": false
+      }
+    },
+    "whatsapp": {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "logo": "logos/whatsapp.svg",
+      "category": "communication",
+      "country": "US",
+      "tracker_domains": [],
+      "risks": {
+        "sells_data": false,
+        "shares_with_advertisers": false
+      }
+    }
+  },
+  "byCompany": {
+    "facebook.com": "facebook.com",
+    "meta.com": "facebook.com",
+    "shopify.com": "shopify.com",
+    "shop.app": "shopify.com",
+    "spotify.com": "spotify.com"
+  },
+  "byTracker": {
+    "demdex.net": "adobe",
+    "everesttech.net": "adobe",
+    "omtrdc.net": "adobe",
+    "2o7.net": "adobe",
+    "amazon-adsystem.com": "amazon-ads",
+    "assoc-amazon.com": "amazon-ads",
+    "cloudflareinsights.com": "cloudflare",
+    "criteo.com": "criteo",
+    "criteo.net": "criteo",
+    "bidswitch.net": "criteo",
+    "doubleverify.com": "doubleverify",
+    "dvtps.com": "doubleverify",
+    "googleadservices.com": "google-ads",
+    "googlesyndication.com": "google-ads",
+    "doubleclick.net": "google-ads",
+    "adsafeprotected.com": "integral-ad-science",
+    "iasds01.com": "integral-ad-science",
+    "rlcdn.com": "liveramp",
+    "liveramp.com": "liveramp",
+    "pippio.com": "liveramp",
+    "connect.facebook.net": "meta-pixel",
+    "facebook.net": "meta-pixel",
+    "fbcdn.net": "meta-pixel",
+    "bat.bing.com": "microsoft-ads",
+    "clarity.ms": "microsoft-ads",
+    "imrworldwide.com": "nielsen",
+    "js.stripe.com": "stripe",
+    "m.stripe.com": "stripe",
+    "m.stripe.network": "stripe",
+    "q.stripe.com": "stripe",
+    "adsrvr.org": "the-trade-desk"
+  }
+}

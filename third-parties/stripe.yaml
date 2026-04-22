@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: stripe
+name: Stripe
+website: stripe.com
+tracker_domains:
+  - js.stripe.com
+  - m.stripe.com
+  - m.stripe.network
+  - q.stripe.com
+logo: logos/stripe.svg
+category: payment
+headquarters:
+  country: US
+  city: San Francisco
+data_regions: [US, IE, SG, AU]
+parent_company: stripe
+sub_processors_url: https://stripe.com/legal/sub-processors
+certifications: [SOC2, PCI-DSS, GDPR]
+founded: 2010
+public: false
+description_short: Payment processing. Your card number goes here.
+description_long: |
+  Stripe handles the card transaction when you pay. They see your card
+  number, billing address, and the amount — but not your activity on
+  the app itself.
+risks:
+  sells_data: false
+  shares_with_advertisers: false
+  retention_default: P7Y

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: openai
+name: OpenAI
+website: openai.com
+logo: logos/openai.svg
+category: ai
+headquarters:
+  country: US
+  city: San Francisco
+data_regions: [US]
+certifications: [SOC2]
+founded: 2015
+public: false
+description_short: AI provider behind ChatGPT. Receives text sent by AI features — may include your data if a user asks the AI about you.
+risks:
+  sells_data: false
+  shares_with_advertisers: false
+notes: Stub entry generated from Shopify sub-processor list. Run analyze-vendor against https://openai.com/policies/enterprise-privacy/ to enrich.

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: criteo
+name: Criteo
+website: criteo.com
+tracker_domains:
+  - criteo.com
+  - criteo.net
+  - bidswitch.net
+logo: logos/criteo.svg
+category: advertising
+headquarters:
+  country: FR
+  city: Paris
+data_regions: [FR, US, IE, SG]
+certifications: [ISO27001]
+founded: 2005
+public: true
+description_short: French retargeting giant. Recognises you across sites to show adverts for things you recently viewed.
+risks:
+  sells_data: false
+  shares_with_advertisers: true
+notes: Stub entry from Spotify cookies vendor list. Known for cookie-based retargeting.

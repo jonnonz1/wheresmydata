@@ -1,0 +1,227 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/company.schema.json
+version: 1
+company:
+  domain: github.com
+  name: GitHub
+  category: dev
+source:
+  url: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  fetched_at: 2026-04-21T23:04:32.942Z
+  content_sha256: cfd343e6736257bc2dd52773174110a92a5f2f3ffab34705d9bdb16e0c61772d
+  model: claude-opus-4-7
+  prompt_version: 1
+data_categories:
+  - id: profile_contact
+    label: Profile and contact information
+    sensitivity: normal
+  - id: account_credentials
+    label: Account credentials
+    sensitivity: high
+  - id: payment_info
+    label: Payment and billing information
+    sensitivity: high
+  - id: user_content
+    label: User content, code, and files
+    sensitivity: normal
+  - id: support_messages
+    label: Support data and messages
+    sensitivity: normal
+  - id: device_info
+    label: Device and service usage information
+    sensitivity: normal
+  - id: location
+    label: Geolocation information
+    sensitivity: normal
+  - id: usage_analytics
+    label: Website and service usage analytics
+    sensitivity: normal
+  - id: identifiers
+    label: Identifiers and online activity
+    sensitivity: normal
+  - id: phone_number
+    label: Phone number
+    sensitivity: normal
+  - id: ai_prompts
+    label: AI prompts and inputs
+    sensitivity: normal
+flows:
+  - to: aws
+    data:
+      - user_content
+      - device_info
+      - usage_analytics
+    purpose: cloud_hosting
+    evidence:
+      section: Third Party Subprocessors
+      quote: Amazon Web Services Inc (AWS) | Cloud Hosted Infrastructure, Data Hosting, AI Inference and AI Services
+  - to: anthropic
+    data:
+      - ai_prompts
+      - user_content
+    purpose: ai_services
+    evidence:
+      section: Third Party Subprocessors
+      quote: Anthropic PBC | AI Inference and AI Services
+  - to: cloudflare
+    data:
+      - device_info
+      - identifiers
+    purpose: content_delivery
+    evidence:
+      section: Third Party Subprocessors
+      quote: Cloudflare | Content delivery service
+  - to: elastic
+    data:
+      - user_content
+      - device_info
+    purpose: cloud_hosting
+    evidence:
+      section: Third Party Subprocessors
+      quote: Elasticsearch, Inc. | Cloud Hosted Infrastructure
+  - to: fastly
+    data:
+      - device_info
+      - identifiers
+    purpose: content_delivery
+    evidence:
+      section: Third Party Subprocessors
+      quote: Fastly | Content delivery service
+  - to: fireworks-ai
+    data:
+      - ai_prompts
+      - user_content
+    purpose: ai_services
+    evidence:
+      section: Third Party Subprocessors
+      quote: Fireworks AI | AI Inference and AI Services
+  - to: fullstory
+    data:
+      - support_messages
+      - usage_analytics
+    purpose: customer_support
+    evidence:
+      section: Third Party Subprocessors
+      quote: FullStory, Inc. | Customer support ticketing analysis
+  - to: google-cloud
+    data:
+      - user_content
+      - device_info
+      - ai_prompts
+    purpose: cloud_hosting
+    evidence:
+      section: Third Party Subprocessors
+      quote: Google Cloud Platform (GCP) | Cloud Hosted Infrastructure, AI Inference and AI Services
+  - to: hewlett-packard
+    data:
+      - user_content
+      - device_info
+    purpose: cloud_hosting
+    evidence:
+      section: Third Party Subprocessors
+      quote: Hewlett-Packard Limited | Cloud Hosted Infrastructure
+  - to: lambdatest
+    data:
+      - device_info
+    purpose: cloud_hosting
+    evidence:
+      section: Third Party Subprocessors
+      quote: LambdaTest | Cloud Hosted Infrastructure
+  - to: microsoft
+    data:
+      - user_content
+      - device_info
+      - ai_prompts
+      - support_messages
+    purpose: cloud_hosting
+    evidence:
+      section: Third Party Subprocessors
+      quote: Microsoft (Azure) | Cloud Hosted Infrastructure, Data Hosting, AI Inference and AI Services
+  - to: moveworks
+    data:
+      - support_messages
+    purpose: customer_support
+    evidence:
+      section: Third Party Subprocessors
+      quote: Moveworks | Customer support ticketing analysis
+  - to: vonage
+    data:
+      - phone_number
+      - profile_contact
+    purpose: messaging
+    evidence:
+      section: Third Party Subprocessors
+      quote: NexMo Inc (aka Vonage) | SMS notification provider for 2 Factor Authentication
+  - to: obsidian-security
+    data:
+      - device_info
+      - identifiers
+    purpose: security
+    evidence:
+      section: Third Party Subprocessors
+      quote: Obsidian Security | Security management
+  - to: openai
+    data:
+      - ai_prompts
+      - user_content
+    purpose: ai_services
+    evidence:
+      section: Third Party Subprocessors
+      quote: OpenAI | AI Inference and AI Services
+  - to: oracle
+    data:
+      - user_content
+      - device_info
+    purpose: cloud_hosting
+    evidence:
+      section: Third Party Subprocessors
+      quote: Oracle America, Inc. | Cloud Hosted Infrastructure
+  - to: pusher
+    data:
+      - device_info
+      - identifiers
+    purpose: realtime_infrastructure
+    evidence:
+      section: Third Party Subprocessors
+      quote: Pusher | Building and managing real-time infrastructure for web and mobile applications
+  - to: tines
+    data:
+      - device_info
+      - identifiers
+    purpose: security
+    evidence:
+      section: Third Party Subprocessors
+      quote: Tines Automation Inc. | Security management
+  - to: twilio
+    data:
+      - phone_number
+      - profile_contact
+    purpose: messaging
+    evidence:
+      section: Third Party Subprocessors
+      quote: Twilio (SendGrid) | SMS notification provider for 2 Factor Authentication
+  - to: xai
+    data:
+      - ai_prompts
+      - user_content
+    purpose: ai_services
+    evidence:
+      section: Third Party Subprocessors
+      quote: xAI | AI Inference and AI Services
+  - to: zendesk
+    data:
+      - support_messages
+      - profile_contact
+    purpose: customer_support
+    evidence:
+      section: Third Party Subprocessors
+      quote: Zendesk | Customer support ticketing system
+enrichment:
+  parent_company: microsoft
+  next_review: 2026-10-21
+  metrics:
+    vendor_count: 21
+    unique_purposes: 7
+    high_sensitivity_flows: 0
+    ad_tracker_flows: 0
+    optional_flows: 0
+  risk_digest: User code and AI prompts shared with external AI vendors (Anthropic, OpenAI, Fireworks-AI, X AI). Code also stored across cloud hosts (AWS, Google, Microsoft, Oracle, Elastic). Device identifiers sent via CDNs (Cloudflare, Fastly). Phone numbers to Twilio and Vonage.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: google-analytics
+name: Google Analytics
+website: analytics.google.com
+logo: logos/google-analytics.svg
+category: analytics
+headquarters:
+  country: US
+  city: Mountain View
+data_regions: [US, BE, IE, SG, TW]
+parent_company: google
+sub_processors_url: https://privacy.google.com/businesses/subprocessors/
+certifications: [SOC2, ISO27001]
+founded: 2005
+public: true
+description_short: Tracks what you do on the site for the owner's analytics.
+description_long: |
+  Google Analytics watches which pages you visit, where you came from,
+  and what device you're on. The app owner uses this to understand
+  usage. Google also uses aggregated data to improve its services.
+risks:
+  sells_data: false
+  shares_with_advertisers: true
+  retention_default: P14M

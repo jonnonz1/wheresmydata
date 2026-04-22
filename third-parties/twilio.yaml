@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: twilio
+name: Twilio
+website: twilio.com
+logo: logos/twilio.svg
+category: communication
+headquarters:
+  country: US
+  city: San Francisco
+data_regions: [US, IE, DE, AU, SG, JP]
+certifications: [SOC2, ISO27001, HIPAA, GDPR]
+founded: 2008
+public: true
+description_short: Sends SMS and email on behalf of apps. Your phone number and email address pass through Twilio when a store messages you.
+risks:
+  sells_data: false
+  shares_with_advertisers: false
+notes: Stub entry generated from Shopify sub-processor list. Run analyze-vendor against https://www.twilio.com/en-us/legal/privacy to enrich.

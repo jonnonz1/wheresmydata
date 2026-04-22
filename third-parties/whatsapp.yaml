@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: whatsapp
+name: WhatsApp
+website: whatsapp.com
+logo: logos/whatsapp.svg
+category: communication
+headquarters:
+  country: US
+  city: Menlo Park
+data_regions: [US, IE, SG]
+parent_company: meta
+founded: 2009
+public: false
+description_short: Messaging app owned by Meta. Message contents are end-to-end encrypted, but metadata (contacts, usage) is shared with Meta.
+risks:
+  sells_data: false
+  shares_with_advertisers: false
+notes: WhatsApp is a Meta product. Messages themselves are E2EE, but metadata flows to Meta.

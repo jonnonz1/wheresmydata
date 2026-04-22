@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: groq
+name: Groq
+website: groq.com
+logo: logos/groq.svg
+category: ai
+headquarters:
+  country: US
+  city: Mountain View
+data_regions: [US]
+founded: 2016
+public: false
+description_short: AI inference accelerator. Runs large language models very fast on custom chips — processes text sent by AI features.
+risks:
+  sells_data: false
+  shares_with_advertisers: false
+notes: Stub entry generated from Shopify sub-processor list. Run analyze-vendor against https://groq.com/privacy-policy/ to enrich.

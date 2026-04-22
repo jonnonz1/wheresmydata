@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: microsoft-ads
+name: Microsoft Advertising
+website: about.ads.microsoft.com
+tracker_domains:
+  - bat.bing.com
+  - clarity.ms
+logo: logos/microsoft-ads.svg
+category: advertising
+headquarters:
+  country: US
+  city: Redmond
+data_regions: [US, IE, NL, DE, SG]
+parent_company: microsoft
+certifications: [SOC2, ISO27001]
+founded: 2006
+public: true
+description_short: Microsoft's ad platform. Runs on Bing search and the Xandr programmatic exchange Microsoft acquired in 2021.
+risks:
+  sells_data: false
+  shares_with_advertisers: true
+notes: Stub entry from Spotify cookies vendor list.

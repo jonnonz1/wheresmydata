@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: messenger
+name: Messenger
+website: messenger.com
+logo: logos/messenger.svg
+category: communication
+headquarters:
+  country: US
+  city: Menlo Park
+data_regions: [US, IE, SG]
+parent_company: meta
+founded: 2011
+public: false
+description_short: Messaging app bundled with Facebook. Your conversations, contacts and media live inside the Meta ecosystem.
+risks:
+  sells_data: false
+  shares_with_advertisers: true
+notes: Messenger is a Meta product, split from Facebook's main app in 2014.

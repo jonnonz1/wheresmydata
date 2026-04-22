@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: instagram
+name: Instagram
+website: instagram.com
+logo: logos/instagram.svg
+category: commerce
+headquarters:
+  country: US
+  city: Menlo Park
+data_regions: [US, IE, SG]
+parent_company: meta
+founded: 2010
+public: false
+description_short: Photo-and-video social network owned by Meta. Shares identity and activity with Facebook via the Meta Accounts Center.
+risks:
+  sells_data: false
+  shares_with_advertisers: true
+notes: Instagram is a Meta product — data freely flows between Instagram and other Meta apps.

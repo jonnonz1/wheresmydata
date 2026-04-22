@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: liveramp
+name: LiveRamp
+website: liveramp.com
+tracker_domains:
+  - rlcdn.com
+  - liveramp.com
+  - pippio.com
+logo: logos/liveramp.svg
+category: attribution
+headquarters:
+  country: US
+  city: San Francisco
+data_regions: [US, GB, IE, FR, DE]
+certifications: [SOC2, ISO27001]
+founded: 2011
+public: true
+description_short: Identity-resolution company. Stitches together your identity across devices, sites, and apps so advertisers can recognise you everywhere.
+risks:
+  sells_data: false
+  shares_with_advertisers: true
+notes: Stub entry from Spotify cookies vendor list. LiveRamp is central to modern identity graphs.

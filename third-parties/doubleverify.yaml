@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: doubleverify
+name: DoubleVerify
+website: doubleverify.com
+tracker_domains:
+  - doubleverify.com
+  - dvtps.com
+logo: logos/doubleverify.svg
+category: analytics
+headquarters:
+  country: US
+  city: New York
+data_regions: [US, GB, IE, SG]
+certifications: [SOC2]
+founded: 2008
+public: true
+description_short: Ad-verification company. Checks that ads actually appeared to real people and measures viewability.
+risks:
+  sells_data: false
+  shares_with_advertisers: true
+notes: Stub entry from Spotify cookies vendor list. DoubleVerify competes with Integral Ad Science.

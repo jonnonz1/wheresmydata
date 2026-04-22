@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: microsoft
+name: Microsoft
+website: microsoft.com
+logo: logos/microsoft.svg
+category: ai
+headquarters:
+  country: US
+  city: Redmond
+data_regions: [US, IE, NL, DE, FR, GB, AU, SG, JP, IN, BR, CA, ZA, KR]
+certifications: [SOC2, SOC3, ISO27001, HIPAA, FedRAMP, GDPR]
+founded: 1975
+public: true
+description_short: For Shopify, provides Azure-hosted AI models used by the Sidekick assistant. Broader Microsoft also runs Azure, Office 365, and more.
+risks:
+  sells_data: false
+  shares_with_advertisers: false
+notes: Stub entry generated from Shopify sub-processor list. Specifically used for Azure OpenAI Service powering Shopify Sidekick. Run analyze-vendor to enrich.

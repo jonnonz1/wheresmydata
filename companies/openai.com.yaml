@@ -1,0 +1,220 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/company.schema.json
+version: 1
+company:
+  domain: openai.com
+  name: OpenAI
+  category: ai
+source:
+  url: https://openai.com/policies/privacy-policy/
+  fetched_at: 2026-04-21T23:11:01.095Z
+  content_sha256: 879fd0610d31f0d90ffa5d97323da91e0b05a4c50b5bcfa2e473245dee15398b
+  model: claude-opus-4-7
+  prompt_version: 1
+data_categories:
+  - id: account_info
+    label: Account information
+    sensitivity: normal
+  - id: payment_info
+    label: Payment and transaction information
+    sensitivity: high
+  - id: user_content
+    label: User content (prompts, files, images, audio, video)
+    sensitivity: normal
+  - id: communication_info
+    label: Communication information
+    sensitivity: normal
+  - id: contact_data
+    label: Device address book contacts
+    sensitivity: normal
+  - id: log_data
+    label: Log data (IP, browser, request metadata)
+    sensitivity: normal
+  - id: usage_data
+    label: Usage and activity data
+    sensitivity: normal
+  - id: device_info
+    label: Device information
+    sensitivity: normal
+  - id: location
+    label: General location (from IP)
+    sensitivity: normal
+  - id: precise_location
+    label: Precise GPS location
+    sensitivity: high
+flows:
+  - to: cloudflare
+    data:
+      - log_data
+      - usage_data
+      - user_content
+      - account_info
+    purpose: content_delivery_network
+    evidence:
+      section: Third Party Sub-processors
+      quote: Cloudflare, Ltd. | API  ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | Processing is performed at the data center that is closest to the End User | Content delivery network provider
+  - to: microsoft
+    data:
+      - user_content
+      - account_info
+      - log_data
+      - usage_data
+    purpose: cloud_hosting
+    evidence:
+      section: Third Party Sub-processors
+      quote: Microsoft Corporation | API  ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | ... | Cloud infrastructure
+  - to: coreweave
+    data:
+      - user_content
+      - account_info
+      - log_data
+      - usage_data
+    purpose: cloud_hosting
+    evidence:
+      section: Third Party Sub-processors
+      quote: CoreWeave, Inc. | API  ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | Norway  Spain  Sweden  United Kingdom  United States | Cloud infrastructure
+  - to: oracle
+    data:
+      - user_content
+      - account_info
+      - log_data
+      - usage_data
+    purpose: cloud_hosting
+    evidence:
+      section: Third Party Sub-processors
+      quote: Oracle Cloud Infrastructure | API  ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | Brazil  Japan  Malaysia  Netherlands  United Kingdom  United States | Cloud infrastructure
+  - to: google-cloud
+    data:
+      - user_content
+      - account_info
+      - log_data
+      - usage_data
+    purpose: cloud_hosting
+    evidence:
+      section: Third Party Sub-processors
+      quote: Google Cloud Platform | API  ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | Finland  Japan  Netherlands  Norway  United Kingdom  United States | Cloud infrastructure
+  - to: aws
+    data:
+      - user_content
+      - account_info
+      - log_data
+      - usage_data
+    purpose: cloud_hosting
+    evidence:
+      section: Third Party Sub-processors
+      quote: Amazon Web Services, Inc. | API  ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | United States | Cloud infrastructure
+  - to: cerebras
+    data:
+      - user_content
+      - log_data
+    purpose: cloud_hosting
+    evidence:
+      section: Third Party Sub-processors
+      quote: Cerebras | API  ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | United States  Canada | Cloud infrastructure
+  - to: snowflake
+    data:
+      - usage_data
+      - log_data
+      - account_info
+    purpose: data_warehousing
+    evidence:
+      section: Third Party Sub-processors
+      quote: Snowflake, Inc. | API*   ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | United States | Data warehousing
+  - to: taskus
+    data:
+      - user_content
+      - communication_info
+      - account_info
+    purpose: customer_support_and_content_moderation
+    evidence:
+      section: Third Party Sub-processors
+      quote: |-
+        TaskUs, LLC | API  ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | Philippines | All Services:  Customer Support
+
+        API & ChatGPT Business:  Moderation of content
+  - to: intercom
+    data:
+      - communication_info
+      - account_info
+    purpose: customer_support
+    evidence:
+      section: Third Party Sub-processors
+      quote: Intercom, Inc. | API  ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | United States | Customer support
+  - to: salesforce
+    data:
+      - communication_info
+      - account_info
+    purpose: customer_support
+    evidence:
+      section: Third Party Sub-processors
+      quote: Salesforce | API  ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | ... | Customer support
+  - to: pylon
+    data:
+      - communication_info
+      - account_info
+    purpose: customer_support
+    evidence:
+      section: Third Party Sub-processors
+      quote: Pylon Labs | API  ChatGPT Enterprise  ChatGPT Edu | United States | Customer support
+  - to: accenture
+    data:
+      - communication_info
+      - account_info
+    purpose: customer_support
+    evidence:
+      section: Third Party Sub-processors
+      quote: Accenture International Limited | API  ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | Canada  Philippines | Customer support
+  - to: fivetran
+    data:
+      - usage_data
+      - log_data
+    purpose: data_pipeline
+    evidence:
+      section: Third Party Sub-processors
+      quote: Fivetran, Inc. | Assistants API | United States | ETL provider
+  - to: confluent
+    data:
+      - usage_data
+      - log_data
+    purpose: infrastructure_management
+    evidence:
+      section: Third Party Sub-processors
+      quote: Confluent | API*  ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | United States | Infrastructure management
+  - to: cinder
+    data:
+      - user_content
+    purpose: content_moderation
+    evidence:
+      section: Third Party Sub-processors
+      quote: "Cinder Technologies, Inc. | API*  ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | United States | API & ChatGPT Business:  Platform for content moderation"
+  - to: workos
+    data:
+      - account_info
+    purpose: identity_management
+    evidence:
+      section: Third Party Sub-processors
+      quote: WorkOS, Inc.** | ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | United States | Cross-domain identity management
+  - to: okta
+    data:
+      - account_info
+    purpose: authentication
+    evidence:
+      section: Third Party Sub-processors
+      quote: Okta, Inc. | API  ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | United States | User authentication services (via Auth0)
+  - to: merge
+    data:
+      - user_content
+      - account_info
+    purpose: infrastructure_management
+    evidence:
+      section: Third Party Sub-processors
+      quote: Merge API, Inc.** | ChatGPT Enterprise  ChatGPT Edu  ChatGPT Business | ... | Infrastructure management
+enrichment:
+  parent_company: null
+  next_review: 2026-10-21
+  metrics:
+    vendor_count: 19
+    unique_purposes: 10
+    high_sensitivity_flows: 0
+    ad_tracker_flows: 0
+    optional_flows: 0
+  risk_digest: User prompts and files stored across Microsoft, AWS, Google Cloud, Oracle, CoreWeave; TaskUS (external contractor) accesses user content for moderation. Support tickets routed to Intercom, Salesforce, Okta, Pylon, Accenture. Usage data warehoused in Snowflake.

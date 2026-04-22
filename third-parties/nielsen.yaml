@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: nielsen
+name: Nielsen
+website: nielsen.com
+tracker_domains:
+  - imrworldwide.com
+logo: logos/nielsen.svg
+category: analytics
+headquarters:
+  country: US
+  city: New York
+data_regions: [US, GB, IE, DE, SG]
+certifications: [SOC2, ISO27001]
+founded: 1923
+public: false
+description_short: Audience measurement giant. Tracks what you listen to, watch, and read, and sells the aggregated picture to media companies.
+risks:
+  sells_data: false
+  shares_with_advertisers: true
+notes: Stub entry from Spotify cookies vendor list. Nielsen is the dominant audience-measurement vendor in audio.

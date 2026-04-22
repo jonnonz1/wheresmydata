@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: google-cloud
+name: Google Cloud
+website: cloud.google.com
+logo: logos/google-cloud.svg
+category: hosting
+headquarters:
+  country: US
+  city: Mountain View
+data_regions: [US, CA, IE, BE, NL, DE, FR, GB, FI, SG, JP, IN, AU, TW, BR]
+parent_company: google
+certifications: [SOC2, SOC3, ISO27001, HIPAA, GDPR, FedRAMP]
+founded: 2008
+public: true
+description_short: Google's cloud infrastructure. Hosts applications and stores data at massive scale. Shopify processes data via the Canadian subsidiary.
+risks:
+  sells_data: false
+  shares_with_advertisers: false
+notes: Stub entry generated from Shopify sub-processor list. Shopify specifically uses "Google Cloud Canada Corporation". Run analyze-vendor to enrich.

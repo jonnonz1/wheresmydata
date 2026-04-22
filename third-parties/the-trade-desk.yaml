@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/third-party.schema.json
+version: 1
+id: the-trade-desk
+name: The Trade Desk
+website: thetradedesk.com
+tracker_domains:
+  - adsrvr.org
+logo: logos/the-trade-desk.svg
+category: advertising
+headquarters:
+  country: US
+  city: Ventura
+data_regions: [US, IE, SG]
+certifications: [SOC2, ISO27001]
+founded: 2009
+public: true
+description_short: Major independent demand-side platform. Buys ad space across the web on behalf of advertisers — uses your data to decide what to show you.
+risks:
+  sells_data: false
+  shares_with_advertisers: true
+notes: Stub entry from Spotify cookies vendor list.

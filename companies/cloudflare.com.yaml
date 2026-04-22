@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../../packages/schema/schemas/company.schema.json
+version: 1
+company:
+  domain: cloudflare.com
+  name: Cloudflare
+  category: dev
+source:
+  url: https://www.cloudflare.com/privacypolicy/
+  fetched_at: 2026-04-21T23:08:53.247Z
+  content_sha256: a32339ee28c7fab4f456713e03f723ec31bffe7553bbb6432e1e9f2cb5c9855c
+  model: claude-opus-4-7
+  prompt_version: 1
+data_categories:
+  - id: profile_contact
+    label: Name and contact information
+    sensitivity: normal
+  - id: dns_query_data
+    label: DNS query data
+    sensitivity: normal
+  - id: registrant_data
+    label: Domain registrant contact information
+    sensitivity: normal
+  - id: device_info
+    label: IP address and device/system information
+    sensitivity: normal
+flows:
+  - to: apnic
+    data:
+      - dns_query_data
+    purpose: research
+    evidence:
+      section: Information Sharing — Public DNS Resolver Users
+      quote: Cloudflare does not share 1.1.1.1 resolver logs with any third parties except for anonymous logs shared with APNIC pursuant to a Research Cooperative Agreement.
+  - to: icann
+    data:
+      - registrant_data
+      - profile_contact
+      - device_info
+    purpose: domain_registration
+    evidence:
+      section: Information Sharing — Registrants
+      quote: We may also be required to share this public data with ICANN, the relevant registry operators and other such providers with whom we contract in order to provide our domain name services, and additionally upon the legitimate request of third parties.
+  - to: truste
+    data:
+      - profile_contact
+    purpose: dispute_resolution
+    evidence:
+      section: International information transfers
+      quote: Cloudflare commits to refer unresolved complaints concerning our handling of personal information received in reliance on the DPFs to TRUSTe, an alternative dispute resolution provider based in the United States.
+  - to: schellman
+    data:
+      - profile_contact
+    purpose: dispute_resolution
+    evidence:
+      section: International information transfers — Global CBPR
+      quote: If you have unresolved privacy concerns related to the Global CBPR System, that we have not addressed satisfactorily, you may contact our [third-party dispute resolution provider](https://www.schellman.com/services/privacy-assessments/cbpr-prp-certification/complaint-statistics)
+enrichment:
+  parent_company: null
+  next_review: 2026-10-21
+  metrics:
+    vendor_count: 4
+    unique_purposes: 3
+    high_sensitivity_flows: 0
+    ad_tracker_flows: 0
+    optional_flows: 0
+  risk_digest: Cloudflare sends DNS queries to APNIC for research; registrant data and IP/device info to ICANN for domain registration; and contact details to TRUSTe and Schellman for dispute handling.
